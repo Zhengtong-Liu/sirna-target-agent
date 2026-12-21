@@ -4,7 +4,7 @@
  "disease_id": "MONDO_0007027",
  "indication": "metabolic dysfunction-associated steatohepatitis",
  "verdict": "nominate",
- "confidence": 0.8,
+ "confidence": 0.85,
  "direction_of_effect": "The rs72613567-TA allele lowers serum ALT (beta 0.0408 unit decrease, p~1e-52). Reduced HSD17B13 therefore tracks the protective direction, so knock-down is the right direction. Note the opposite sign at rs10433937-T, which raises ALT: direction here depends on the allele, not on the gene, so a p-value alone would mislead.",
  "claims": [
   {
@@ -54,6 +54,19 @@
    }
   },
   {
+   "text": "FinnGen replicates this independently of UK Biobank: the same rs72613567 splice allele is associated with Diseases of liver at mlogp 14.0 with a negative beta, so the protective direction holds in a second cohort.",
+   "kind": "direction",
+   "source": {
+    "type": "finngen",
+    "id": "K11_LIVER"
+   },
+   "stated": {
+    "mlogp": 14.0,
+    "beta_sign": "negative",
+    "rsid": "rs72613567"
+   }
+  },
+  {
    "text": "LOEUF of 1.16 indicates the gene is loss-of-function tolerant, so knock-down is unlikely to be constrained.",
    "kind": "liability",
    "source": {
@@ -92,10 +105,15 @@
   {
    "text": "Identifying TA as the splice loss-of-function allele rests on the published literature, not on the association rows retrieved here.",
    "kind": "gap"
+  },
+  {
+   "text": "FinnGen also shows a gout association in this region at mlogp 14.7, but on a different lead variant (rs150967875); FinnGen pads the search window beyond the gene, so that row may belong to a neighbour and is not read as HSD17B13 evidence.",
+   "kind": "gap"
   }
  ],
  "open_questions": [
   "Whether the FLEX ALT signal survives conditional analysis (it does not at present)",
-  "Whether ALT is an adequate surrogate for the MASH endpoint"
+  "Whether ALT is an adequate surrogate for the MASH endpoint",
+  "Whether the FinnGen gout signal in this window is HSD17B13 or a neighbouring gene"
  ]
 }

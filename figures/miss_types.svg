@@ -1,0 +1,136 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 470" width="1180" height="470" font-family="Arial, Helvetica, sans-serif">
+<rect width="1180" height="470" fill="#ffffff"/>
+<defs>
+ <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+   <path d="M0,0 L10,5 L0,10 z" fill="#333"/></marker>
+ <marker id="arg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+   <path d="M0,0 L10,5 L0,10 z" fill="#0b6b3a"/></marker>
+ <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+   <path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker>
+</defs>
+<style>
+ .h{font-size:14px;font-weight:bold;fill:#111}
+ .sub{font-size:11px;fill:#666}
+ .n{font-size:11.5px;fill:#111}
+ .sm{font-size:10px;fill:#555}
+ .gn{font-size:10.5px;fill:#0b6b3a;font-weight:bold}
+ .rd{font-size:10.5px;fill:#c0392b;font-weight:bold}
+ .ln{stroke:#333;stroke-width:1.4;fill:none;marker-end:url(#ar)}
+ .lng{stroke:#0b6b3a;stroke-width:1.8;fill:none;marker-end:url(#arg)}
+ .lnr{stroke:#c0392b;stroke-width:1.5;fill:none;marker-end:url(#arr);stroke-dasharray:5 3}
+ .met{fill:#f6f6f6;stroke:#999;stroke-width:1}
+ .gene{fill:#f2f7fb;stroke:#4a7ea8;stroke-width:1.4}
+ .drug{fill:#eaf5ee;stroke:#0b6b3a;stroke-width:1.6}
+ .dead{fill:#fdf0ee;stroke:#c0392b;stroke-width:1.4}
+ .ttl{font-size:15px;font-weight:bold;fill:#111}
+</style>
+
+<text x="20" y="28" class="ttl">Three ways a per-gene genetics score misses a real siRNA target</text>
+<text x="20" y="46" class="sub">Blue = what the genetics points at. Green = what the drug actually targets.</text>
+
+<line x1="398" y1="62" x2="398" y2="455" stroke="#ddd" stroke-width="1"/>
+<line x1="790" y1="62" x2="790" y2="455" stroke="#ddd" stroke-width="1"/>
+
+<!-- ================= PANEL 1 : pathway target ================= -->
+<text x="20" y="84" class="h">1 — Pathway target</text>
+<text x="20" y="101" class="sub">HAO1 · primary hyperoxaluria type 1</text>
+
+<rect x="22" y="120" width="92" height="30" rx="4" class="met"/>
+<text x="68" y="139" class="n" text-anchor="middle">glycolate</text>
+<path class="ln" d="M114,135 L168,135"/>
+<text x="141" y="128" class="sm" text-anchor="middle">HAO1</text>
+
+<rect x="168" y="120" width="98" height="30" rx="4" class="met"/>
+<text x="217" y="139" class="n" text-anchor="middle">glyoxylate</text>
+<path class="ln" d="M266,135 L322,135"/>
+<text x="294" y="128" class="sm" text-anchor="middle">AGXT</text>
+
+<rect x="322" y="120" width="62" height="30" rx="4" class="met"/>
+<text x="353" y="139" class="n" text-anchor="middle">glycine</text>
+
+<rect x="286" y="176" width="98" height="26" rx="4" class="gene"/>
+<text x="335" y="194" class="n" text-anchor="middle">AGXT broken</text>
+<path class="lnr" d="M294,150 L240,176"/>
+
+<rect x="168" y="222" width="98" height="30" rx="4" class="dead"/>
+<text x="217" y="241" class="n" text-anchor="middle">oxalate</text>
+<path class="lnr" d="M217,150 L217,220"/>
+<rect x="168" y="272" width="98" height="26" rx="4" class="dead"/>
+<text x="217" y="290" class="n" text-anchor="middle">kidney stones</text>
+<path class="lnr" d="M217,252 L217,270"/>
+
+<rect x="22" y="176" width="92" height="26" rx="4" class="drug"/>
+<text x="68" y="194" class="n" text-anchor="middle">lumasiran</text>
+<path class="lng" d="M68,176 L68,152"/>
+
+<text x="22" y="330" class="gn">Genetics finds AGXT. The drug knocks down HAO1.</text>
+<text x="22" y="348" class="sm">HAO1 has no association with the disease at all —</text>
+<text x="22" y="363" class="sm">its strongest GWAS Catalog trait is body height.</text>
+<text x="22" y="386" class="n" font-weight="bold">Only the pathway step reaches it:</text>
+<text x="22" y="403" class="sm">STRING 0.985 to AGXT, shared Reactome</text>
+<text x="22" y="418" class="sm">“Glyoxylate metabolism”, rank 8 of 60.</text>
+<text x="22" y="441" class="rd">A per-gene score cannot find this, ever.</text>
+
+<!-- ================= PANEL 2 : term granularity ================= -->
+<text x="416" y="84" class="h">2 — Disease-term granularity</text>
+<text x="416" y="101" class="sub">HSD17B13 · MASH</text>
+
+<rect x="540" y="118" width="124" height="26" rx="4" class="met"/>
+<text x="602" y="136" class="n" text-anchor="middle">liver disease</text>
+<path class="ln" d="M602,144 L602,166"/>
+<rect x="528" y="166" width="148" height="26" rx="4" class="met"/>
+<text x="602" y="184" class="n" text-anchor="middle">non-alcoholic fatty liver</text>
+<text x="684" y="183" class="gn">p = 2e-9</text>
+<path class="ln" d="M602,192 L602,214"/>
+<rect x="552" y="214" width="100" height="26" rx="4" class="dead"/>
+<text x="602" y="232" class="n" text-anchor="middle">MASH</text>
+<text x="660" y="231" class="rd">0 rows</text>
+
+<rect x="418" y="166" width="88" height="26" rx="4" class="met"/>
+<text x="462" y="184" class="n" text-anchor="middle">serum ALT</text>
+<text x="418" y="206" class="gn">p ~ 1e-54</text>
+<path class="ln" d="M528,179 L510,179" stroke-dasharray="4 3"/>
+
+<rect x="440" y="262" width="300" height="56" rx="5" class="drug"/>
+<text x="456" y="282" class="n" font-weight="bold">Ask “what is this gene associated with?”</text>
+<text x="456" y="300" class="sm">instead of “is it associated with MASH?”</text>
+<text x="456" y="313" class="sm">→ abnormality of the liver, p ~ 1e-69</text>
+<path class="lng" d="M602,240 L602,260"/>
+
+<text x="416" y="348" class="n" font-weight="bold">The evidence was always there.</text>
+<text x="416" y="366" class="sm">It was filed under a neighbouring term, so a query</text>
+<text x="416" y="381" class="sm">keyed on the exact disease term returned nothing.</text>
+<text x="416" y="404" class="gn">Fixed by querying GWAS Catalog by gene,</text>
+<text x="416" y="419" class="gn">and by walking the ontology one step up.</text>
+
+<!-- ================= PANEL 3 : endpoint vs biomarker ================= -->
+<text x="808" y="84" class="h">3 — Endpoint vs biomarker</text>
+<text x="808" y="101" class="sub">APOC3 · cardiovascular disorder</text>
+
+<rect x="812" y="124" width="84" height="30" rx="4" class="gene"/>
+<text x="854" y="143" class="n" text-anchor="middle">APOC3</text>
+<path class="lng" d="M896,139 L960,139"/>
+<text x="928" y="132" class="gn" text-anchor="middle">1e-787</text>
+<rect x="960" y="124" width="112" height="30" rx="4" class="met"/>
+<text x="1016" y="143" class="n" text-anchor="middle">triglycerides</text>
+
+<path class="ln" d="M1016,154 L1016,196" stroke-dasharray="5 3"/>
+<text x="1026" y="172" class="sm">many steps,</text>
+<text x="1026" y="186" class="sm">many other causes</text>
+
+<rect x="938" y="196" width="156" height="30" rx="4" class="dead"/>
+<text x="1016" y="215" class="n" text-anchor="middle">cardiovascular disease</text>
+<text x="938" y="243" class="rd">APOC3 ranks 902 of 3000 here</text>
+
+<rect x="808" y="268" width="300" height="52" rx="5" class="drug"/>
+<text x="824" y="288" class="n" font-weight="bold">The gene sits next to the biomarker,</text>
+<text x="824" y="306" class="n" font-weight="bold">far from the clinical endpoint.</text>
+
+<text x="808" y="348" class="n" font-weight="bold">Rank depends on which you ask about.</text>
+<text x="808" y="366" class="sm">Same gene, same data: rank 9 for hypertriglyceridemia,</text>
+<text x="808" y="381" class="sm">rank 902 for “cardiovascular disorder”.</text>
+<text x="808" y="404" class="gn">Fixed by reading the gene’s own trait list,</text>
+<text x="808" y="419" class="gn">where the biomarker association is unmissable.</text>
+<text x="808" y="443" class="sm">Matching that trait to the endpoint is a judgement —</text>
+<text x="808" y="458" class="sm">a keyword rule fails, a reasoning step does not.</text>
+</svg>

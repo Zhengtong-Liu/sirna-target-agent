@@ -32,34 +32,41 @@
 <text x="60" y="163" class="t">LINE B — association</text>
 <text x="60" y="181" class="m">does the data tie this gene to this trait?</text>
 
-<rect x="58" y="192" width="434" height="44" rx="4" class="soft"/>
-<text x="70" y="209" class="s" font-weight="bold">B1  Open Targets, this disease term</text>
-<text x="70" y="226" class="m">gwas_credible_sets · gene_burden (ExWAS/SAIGE: AZ PheWAS, CVDI) · ClinVar · panels</text>
+<rect x="58" y="190" width="434" height="36" rx="4" class="soft"/>
+<text x="70" y="205" class="s" font-weight="bold">B1  Open Targets, this disease term</text>
+<text x="70" y="220" class="m">gwas_credible_sets · gene_burden (ExWAS/SAIGE: AZ PheWAS, CVDI) · ClinVar · panels</text>
 
-<rect x="58" y="242" width="434" height="44" rx="4" class="soft"/>
-<text x="70" y="259" class="s" font-weight="bold">B2  GWAS Catalog, queried BY GENE across all traits</text>
-<text x="70" y="276" class="fix">fixes miss 2 (term granularity) + miss 3 (endpoint vs biomarker)</text>
+<rect x="58" y="230" width="434" height="36" rx="4" class="soft"/>
+<text x="70" y="245" class="s" font-weight="bold">B2  GWAS Catalog, queried BY GENE across all traits</text>
+<text x="70" y="260" class="fix">fixes miss 2 (term granularity) + miss 3 (endpoint vs biomarker)</text>
 
-<rect x="58" y="292" width="434" height="44" rx="4" class="soft"/>
-<text x="70" y="309" class="s" font-weight="bold">B3  Ontology ladder — parent / child terms</text>
-<text x="70" y="326" class="m">same query one level up or down</text>
+<rect x="58" y="270" width="434" height="36" rx="4" class="soft"/>
+<text x="70" y="285" class="s" font-weight="bold">B3  Ontology ladder — parent / child terms</text>
+<text x="70" y="300" class="m">same query one level up or down</text>
+
+<rect x="58" y="310" width="434" height="36" rx="4" class="soft"/>
+<text x="70" y="325" class="s" font-weight="bold">B4  FinnGen R12 PheWAS — ~2,500 endpoints</text>
+<text x="70" y="340" class="fix">the only source here independent of UK Biobank</text>
 
 <!-- LINE A -->
 <rect x="530" y="140" width="470" height="210" rx="6" class="ge"/>
 <text x="550" y="163" class="t">LINE A — gene level</text>
 <text x="550" y="181" class="m">what kind of gene is this, independent of the trait?</text>
 
-<rect x="548" y="192" width="434" height="44" rx="4" class="soft"/>
-<text x="560" y="209" class="s" font-weight="bold">A1  FLEX gene-level h², rare + ultra-rare bins</text>
-<text x="560" y="226" class="fix">carries signal where no single variant is significant</text>
+<rect x="548" y="190" width="434" height="36" rx="4" class="soft"/>
+<text x="560" y="205" class="s" font-weight="bold">A1  FLEX gene-level h², rare + ultra-rare bins</text>
+<text x="560" y="220" class="fix">carries signal where no single variant is significant</text>
 
-<rect x="548" y="242" width="434" height="44" rx="4" class="soft"/>
-<text x="560" y="259" class="s" font-weight="bold">A2  Constraint — LOEUF, AlphaMissense / SIFT / GERP</text>
-<text x="560" y="276" class="m">loss-of-function intolerance; knock-down tolerability</text>
+<rect x="548" y="230" width="434" height="36" rx="4" class="soft"/>
+<text x="560" y="245" class="s" font-weight="bold">A2  Constraint — LOEUF, AlphaMissense / SIFT / GERP</text>
+<text x="560" y="260" class="m">loss-of-function intolerance; knock-down tolerability</text>
 
-<rect x="548" y="292" width="434" height="44" rx="4" class="soft"/>
-<text x="560" y="309" class="s" font-weight="bold">A3  PrimateAI, background-selection B  (local table)</text>
-<text x="560" y="326" class="m">not in Open Targets — plugs in from file</text>
+<rect x="548" y="270" width="434" height="36" rx="4" class="soft"/>
+<text x="560" y="285" class="s" font-weight="bold">A3  PrimateAI, background-selection B  (local table)</text>
+<text x="560" y="300" class="m">not in Open Targets — plugs in from file</text>
+
+<text x="560" y="328" class="m">A1 and B1 both read UK Biobank: two estimands,</text>
+<text x="560" y="342" class="m">not two disjoint datasets. B4 is the independent one.</text>
 
 <path class="ln" d="M275,350 L275,378 L505,378 L505,398"/>
 <path class="ln" d="M765,350 L765,378 L535,378 L535,398"/>

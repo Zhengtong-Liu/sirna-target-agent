@@ -25,9 +25,16 @@ import flex_tool
 import ot_tools as ot
 import pathways
 
-# Set by the caller to the sci-bio-human-genetics skill's
-# gwas_associations_for_gene, so GWAS Catalog claims can be re-queried too.
-GWAS_FN = None
+# GWAS Catalog claims are re-queried through this. It defaults to the bundled
+# client reading the committed cache, so the check works on a fresh clone with
+# no network; set it to another callable to use a live source.
+def _default_gwas(symbol, max_records=300):
+    import gwas_client
+    return gwas_client.associations_for_gene(symbol, max_records=max_records,
+                                             fetch=False)
+
+
+GWAS_FN = _default_gwas
 
 
 def _close(a, b, rel=0.05):
@@ -145,6 +152,24 @@ def check(dossier):
                         status, detail = "value_mismatch", f"claimed none, found {hits[:3]}"
             else:
                 status, detail = "unverifiable", f"unknown absence target {sid}"
+        elif typ == "finngen":
+            import evidence_lines as _el
+            fg = _el.b4_finngen_gene(dossier["gene"])
+            if not fg.get("available"):
+                status, detail = "unverifiable", str(fg.get("reason") or fg.get("error"))[:90]
+            else:
+                hit = [p for p in fg["significant"] if p["phenocode"] == sid]
+                if not hit:
+                    status, detail = "id_not_found", f"{sid} not genome-wide for {dossier['gene']} in FinnGen"
+                else:
+                    p = hit[0]
+                    if "mlogp" in stated and abs(float(stated["mlogp"]) - p["mlogp"]) > 1.0:
+                        status, detail = "value_mismatch", f"mlogp stated {stated['mlogp']}, FinnGen {p['mlogp']:.1f}"
+                    elif "beta_sign" in stated and (
+                            (stated["beta_sign"] == "negative") != ((p["beta"] or 0) < 0)):
+                        status, detail = "value_mismatch", f"beta sign stated {stated['beta_sign']}, FinnGen beta {p['beta']}"
+                    elif "rsid" in stated and stated["rsid"] not in (p["rsids"] or ""):
+                        status, detail = "value_mismatch", f"rsid stated {stated['rsid']}, FinnGen {p['rsids']}"
         elif typ == "gwas_catalog":
             if GWAS_FN is None:
                 status, detail = "unverifiable", "no GWAS Catalog call bound"
@@ -174,7 +199,10 @@ def check(dossier):
                             status, detail = "value_mismatch", f"beta stated '{stated['beta']}', catalog '{t['beta']}'"
         elif typ == "flex":
             fx = flex_tool.flex_gene_h2(dossier["gene"], sid)
-            if not fx.get("available") or not fx.get("rows"):
+            if not fx.get("available"):
+                # No table loaded is "cannot check", not "claim is false".
+                status, detail = "unverifiable", fx.get("reason", "")[:90]
+            elif not fx.get("rows"):
                 status, detail = "id_not_found", "no FLEX row for this gene/trait"
             elif "h2_gene" in stated and not _close(stated["h2_gene"], fx["rows"][0]["h2_gene"]):
                 status, detail = "value_mismatch", "FLEX h2 differs"

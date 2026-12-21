@@ -22,6 +22,11 @@ Line B -- association: does the data tie this gene to this trait?
       endpoint-vs-biomarker gap.
   B3  Ontology ladder: the same Open Targets query run on the term's parents
       and children, for when evidence sits one level up or down.
+  B4  FinnGen release 12 PheWAS, per gene region, across ~2,500 endpoints.
+      A second biobank matters here for a reason the other sources cannot
+      supply: B1's burden evidence and A1's FLEX estimates both read UK
+      Biobank, so a FinnGen hit is the one piece of genuinely independent
+      replication in the stack.
 
 Line A -- gene-level: what kind of gene is this, independent of the trait?
   A1  FLEX gene-level h2 for the matched biomarker trait, with the rare and
@@ -36,12 +41,18 @@ and it is the line that survives when no single variant passes threshold.
 Treat "two lines" as two estimands, not two disjoint datasets, and say so.
 """
 import collections
+import json
+import os
 
 import annotations
 import flex_tool
 import ot_tools as ot
 
 GWAS_CACHE = {}
+FINNGEN_CACHE = {}
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+FINNGEN_DIR = os.path.join(HERE, "cache", "finngen")
 
 
 # ----------------------------------------------------------------- line B
@@ -116,6 +127,57 @@ def b2_gwas_catalog_gene(symbol, gwas_fn, max_records=300):
            "returned": r["returned"], "truncated": r["truncated"],
            "traits": traits, "studies": studies}
     GWAS_CACHE[symbol] = out
+    return out
+
+
+def b4_finngen_gene(symbol, finngen_fn=None, mlogp_min=7.3, refresh=False):
+    """FinnGen R12 endpoints associated with this gene's region.
+
+    Reads cache/finngen/<SYMBOL>.json unless refresh is set. `finngen_fn` is
+    the caller's finngen_gene implementation; without it and without a cached
+    file the call reports itself unavailable rather than inventing a result.
+
+    Caveat kept in the output: FinnGen pads the search window beyond the gene,
+    so a row's lead variant can sit in a neighbour. `variant` is returned with
+    every row so the position can be checked before a row is read as this
+    gene's association.
+    """
+    symbol = symbol.upper()
+    if symbol in FINNGEN_CACHE and not refresh:
+        return FINNGEN_CACHE[symbol]
+    path = os.path.join(FINNGEN_DIR, f"{symbol}.json")
+    if os.path.exists(path) and not refresh:
+        with open(path) as f:
+            out = json.load(f)
+        FINNGEN_CACHE[symbol] = out
+        return out
+    if finngen_fn is None:
+        return {"available": False,
+                "reason": f"no cached FinnGen result for {symbol} and no "
+                          "finngen_gene call supplied"}
+    try:
+        r = finngen_fn(symbol, max_phenos=3000)
+    except Exception as e:
+        return {"available": False, "error": f"{type(e).__name__}: {e}"}
+    sig = []
+    for p in r["phenotypes"]:
+        if p.get("mlogp") is None or p["mlogp"] < mlogp_min:
+            continue
+        v = p.get("variant") or {}
+        sig.append({"phenocode": p["phenocode"], "endpoint": p["phenostring"],
+                    "category": p.get("category"), "mlogp": p["mlogp"],
+                    "beta": p.get("beta"), "n_cases": p.get("n_cases"),
+                    "variant": (f"{v.get('chrom')}:{v.get('pos')}"
+                                f"{v.get('ref')}>{v.get('alt')}" if v else None),
+                    "rsids": v.get("rsids")})
+    sig.sort(key=lambda x: -x["mlogp"])
+    out = {"available": True, "gene": symbol, "region": r.get("region"),
+           "n_endpoints_tested": r.get("total"),
+           "n_genome_wide": len(sig), "significant": sig}
+    os.makedirs(FINNGEN_DIR, exist_ok=True)
+    with open(path, "w") as f:
+        json.dump(out, f)
+    FINNGEN_CACHE[symbol] = out
     return out
 
 

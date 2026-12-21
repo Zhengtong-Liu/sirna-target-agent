@@ -120,6 +120,15 @@ def main():
             print(f"       {tr['trait'][:46]:<47} p~1e{tr['best_exponent']:<5} {tr['study']}")
     else:
         print(f"  B2 GWAS Catalog: UNAVAILABLE ({g.get('error','')[:60]})")
+    fg = el.b4_finngen_gene(gene)
+    if fg.get("available"):
+        print(f"  B4 FinnGen R12 (independent biobank): {fg['n_genome_wide']} of "
+              f"{fg['n_endpoints_tested']} endpoints genome-wide")
+        for p in fg["significant"][:4]:
+            print(f"       mlogp={p['mlogp']:<6.1f} {p['endpoint'][:42]:<43} "
+                  f"[{p['phenocode']}] {p['rsids']}")
+    else:
+        print(f"  B4 FinnGen: not available ({fg.get('reason') or fg.get('error','')[:50]})")
     lad = el.b3_ontology_ladder(ens, did, max_terms=6)
     nb = [n for n in lad["neighbours"] if n.get("best_p") is not None]
     print(f"  B3 ontology ladder from {lad['term']!r}:")

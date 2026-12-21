@@ -28,15 +28,33 @@ both verification layers can be run against.
   mask and N preserved), ClinVar, curated panels.
 - **B2** GWAS Catalog queried **by gene across all traits** — no disease term.
 - **B3** Ontology ladder: the same query on the term's parents and children.
+- **B4** FinnGen R12 PheWAS across ~2,500 endpoints — the only source in the
+  stack **independent of UK Biobank**, and therefore the only one that can
+  replicate rather than re-describe.
 
 **Line A — gene level.** What kind of gene is this, regardless of the trait?
 - **A1** FLEX gene-level h², with the rare and ultra-rare bins.
 - **A2** Constraint: LOEUF, plus AlphaMissense / SIFT / GERP on lead variants.
 - **A3** PrimateAI and background-selection B, from a local table.
 
-Line A and Line B both read UK Biobank, so "two lines" means **two estimands**
-— variance explained versus per-variant significance — not two disjoint
-datasets. The code says so where it matters.
+In the vocabulary of target triage: Line B is identification-and-validation
+evidence, Line A is liability evidence, and the direction check is the gate
+between them.
+
+B1's burden evidence and A1's FLEX estimates both read UK Biobank, so "two
+lines" means **two estimands** — variance explained versus per-variant
+significance — not two disjoint datasets. B4 (FinnGen) is the exception and
+the only true replication. The code says so where it matters.
+
+## The three miss types
+
+![miss types](figures/miss_types.png)
+
+Each is fixed by a different layer, and they do not substitute for one
+another. Querying **by gene** instead of by disease term is a structural fix
+for types 2 and 3 — it sidesteps the ontology entirely — but it does nothing
+for type 1, where the gene has no association of its own and only the pathway
+step reaches it.
 
 ---
 
@@ -62,8 +80,6 @@ That gap is the clearest argument here for a reasoning step rather than a
 scoring rule: **matching a biomarker trait to a disease endpoint is a semantic
 judgement**, it is where a keyword rule fails, and the match it proposes stays
 auditable against the cited study.
-
-Each miss type is fixed by a different layer, and they do not substitute:
 
 | Miss type | Example | Recovered by | Evidence |
 |---|---|---|---|
@@ -144,7 +160,7 @@ make figures                # redraw figures/ from results/
 | `benchmark.py`, `proximity_backtest.py`, `run_evidence_lines.py`, `run_calibration.py` | the four experiments |
 | `make_figures.py` | redraws `figures/` from `results/` |
 | `results/` | every table and summary in this README |
-| `cache/` | committed Open Targets and GWAS Catalog responses, so the demo is offline |
+| `cache/` | committed Open Targets, GWAS Catalog and FinnGen responses, so the demo is offline |
 | `data/` | the indication→trait map; see `data/README.md` for what you must supply |
 
 ---
@@ -259,10 +275,15 @@ coin flip on the most important question in the dossier.
 
 ## Data sources
 
-Open Targets Platform (26.09) · NHGRI-EBI GWAS Catalog · Reactome · Gene
-Ontology · STRING · gnomAD constraint (via Open Targets) · ChEMBL drug records
-(via Open Targets) · FLEX gene-level heritability (unpublished; supplied
-locally, see `data/README.md`).
+Open Targets Platform (26.09) · NHGRI-EBI GWAS Catalog · FinnGen release 12
+PheWeb · Reactome · Gene Ontology · STRING · gnomAD constraint (via Open
+Targets) · ChEMBL drug records (via Open Targets) · FLEX gene-level
+heritability (unpublished; supplied locally, see `data/README.md`).
+
+FinnGen pads its search window beyond the gene, so a lead variant can belong
+to a neighbour. Every FinnGen row is returned with its variant position for
+exactly that reason, and the HSD17B13 dossier flags one such row rather than
+counting it.
 
 Clinical precedent is **held out** of the agent's evidence during the
 backtest, since it is the label.
