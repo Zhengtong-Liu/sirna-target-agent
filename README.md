@@ -85,7 +85,10 @@ python3 -m pip install -r requirements.txt     # numpy + matplotlib, for the sim
 make demo
 ```
 
-`make demo` runs **fully offline** against the committed API cache:
+`make demo` runs **fully offline** against the committed API cache. The
+`A1 FLEX` line below is populated only if you have supplied
+`data/flex_results.tsv` (see `data/README.md`); without it the demo prints
+`A1 FLEX: not available` and the FLEX line contributes nothing.
 
 ```
 $ python demo.py HSD17B13 "metabolic dysfunction-associated steatohepatitis"
