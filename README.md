@@ -10,7 +10,7 @@ This repository asks which of those misses a reasoning step can recover, and
 which resist every layer — and ships the evidence, not just the verdict.
 
 Status: **research prototype, preliminary results.** Built in one day as a
-scoping exercise. The calibration work is a sketch; see *Limitations*.
+scoping exercise; see *Limitations*.
 
 ---
 
@@ -22,7 +22,15 @@ A gene and an indication go into two evidence lines that clear their bars
 independently, then a pathway step and a direction check, then a dossier that
 both verification layers can be run against.
 
-**Line B — association.** Does the data tie this gene to this trait?
+**Line A — the gene itself.** What kind of gene is this, before any trait is
+named?
+- **A1** FLEX gene-level h², with the rare and ultra-rare bins. Carries signal
+  where no single variant is significant.
+- **A2** Constraint: LOEUF, plus AlphaMissense / SIFT / GERP on lead variants.
+- **A3** PrimateAI and background-selection B, from a local table.
+
+**Line B — the gene–trait link.** Does the data tie this gene to this
+indication?
 - **B1** Open Targets for the exact disease term, split by datasource: GWAS
   credible sets, gene burden (ExWAS/SAIGE, with the portal, cohort, burden
   mask and N preserved), ClinVar, curated panels.
@@ -32,13 +40,8 @@ both verification layers can be run against.
   stack **independent of UK Biobank**, and therefore the only one that can
   replicate rather than re-describe.
 
-**Line A — gene level.** What kind of gene is this, regardless of the trait?
-- **A1** FLEX gene-level h², with the rare and ultra-rare bins.
-- **A2** Constraint: LOEUF, plus AlphaMissense / SIFT / GERP on lead variants.
-- **A3** PrimateAI and background-selection B, from a local table.
-
-In the vocabulary of target triage: Line B is identification-and-validation
-evidence, Line A is liability evidence, and the direction check is the gate
+In the vocabulary of target triage: Line A is liability evidence, Line B is
+identification-and-validation evidence, and the direction check is the gate
 between them.
 
 B1's burden evidence and A1's FLEX estimates both read UK Biobank, so "two
@@ -46,15 +49,14 @@ lines" means **two estimands** — variance explained versus per-variant
 significance — not two disjoint datasets. B4 (FinnGen) is the exception and
 the only true replication. The code says so where it matters.
 
-## The three miss types
+## The two miss types
 
 ![miss types](figures/miss_types.png)
 
-Each is fixed by a different layer, and they do not substitute for one
-another. Querying **by gene** instead of by disease term is a structural fix
-for types 2 and 3 — it sidesteps the ontology entirely — but it does nothing
-for type 1, where the gene has no association of its own and only the pathway
-step reaches it.
+The two are fixed by different layers and do not substitute for one another.
+Querying **by gene** instead of by disease term is a structural fix for case 2
+— it sidesteps the ontology entirely — but it does nothing for case 1, where
+the gene has no association of its own and only the pathway step reaches it.
 
 ---
 
@@ -124,17 +126,19 @@ BASELINE  per-gene Open Targets genetics score
   NOT RANKED -- no genetic evidence for this gene under this term
   (top gene for the term: PNPLA3)
 
+LINE A  gene-level evidence
+  A1 FLEX (ala_at): h2=0.00190 se=0.00284 p=6.94e-09 cond_sig=FALSE
+  A2 LOEUF=1.16
+
 LINE B  association evidence
   B1 Open Targets, this term: 0 rows
   B2 GWAS Catalog BY GENE: 90 associations; strongest traits:
        Abnormality of the liver                   p~1e-69   GCST90476097
        serum alanine aminotransferase amount      p~1e-54   GCST90479507
+  B4 FinnGen R12 (independent biobank): 13 of 2470 endpoints genome-wide
+       mlogp=14.0   Diseases of liver             [K11_LIVER] rs72613567
   B3 ontology ladder:
        parent  non-alcoholic fatty liver          n=1 best p=2.2e-09
-
-LINE A  gene-level evidence
-  A1 FLEX (ala_at): h2=0.00190 se=0.00284 p=6.94e-09 cond_sig=FALSE
-  A2 LOEUF=1.16
 
 PATHWAY STEP
   nearest seed PNPLA3 at STRING 0.878 -- rank 49 of 135 in the expansion
@@ -148,7 +152,7 @@ Other entry points:
 ```bash
 python demo.py --list       # the four preset examples
 make demo-all               # run all four
-make calibration            # simulated-world FPR / power sweep
+make recovery               # recompute which layer recovers which miss
 make figures                # redraw figures/ from results/
 ```
 
@@ -167,8 +171,7 @@ make figures                # redraw figures/ from results/
 | `annotations.py` | pluggable local scores (PrimateAI, B statistic) |
 | `grounding.py` | re-queries every cited ID; verifies values, directions and absences |
 | `agent.py` | LLM tool-use loop producing a structured dossier (needs an API key) |
-| `simworld.py`, `calibration.py` | simulated world with known truth; FPR / power / ECE harness |
-| `benchmark.py`, `proximity_backtest.py`, `run_evidence_lines.py`, `run_calibration.py` | the four experiments |
+| `benchmark.py`, `proximity_backtest.py`, `run_evidence_lines.py`, `run_recovery.py` | the four experiments |
 | `make_figures.py` | redraws `figures/` from `results/` |
 | `results/` | every table and summary in this README |
 | `cache/` | committed Open Targets, GWAS Catalog and FinnGen responses, so the demo is offline |
@@ -179,14 +182,14 @@ make figures                # redraw figures/ from results/
 ## Reproducing the results
 
 The committed `results/` were produced by these, in order. The first three
-need network; `make calibration` does not.
+need network; `run_recovery.py` does not.
 
 ```bash
 python benchmark.py results            # label set from drug records -> backtest_pairs.csv
 python proximity_backtest.py results results   # pathway proximity -> proximity_pairs.csv
 python -c "import gwas_client, run_evidence_lines as r; \
            r.run(lambda s, max_records=300: gwas_client.associations_for_gene(s, max_records=max_records))"
-python run_calibration.py results      # simulated-world sweep
+python run_recovery.py results         # which layer recovers which miss
 python make_figures.py
 ```
 
@@ -221,24 +224,17 @@ FLEX result applies"; the checker flagged `value_mismatch`, because HAO1 *does*
 have FLEX rows — what is missing is a trait *mapping* for that indication. The
 claim was reworded.
 
-### Calibration — is it right? (sketched, not finished)
+### Calibration — planned, not built
 
-Grounding cannot tell you a verdict is right, and cannot run at all where
-truth is unknown. `simworld.py` sketches the evaluation a statistical method
-would get: 40 indications × 300 genes, noise calibrated to real FLEX output,
-one pathway per indication carrying 3 causal genes among 22 null-but-proximal
-ones, and a causal gene counting as a valid target only when knock-down is the
-helpful direction.
+Grounding says a citation is real; it cannot say a verdict is right, and it
+cannot run at all where truth is unknown. The evaluation this needs is the one
+a statistical method gets: false-positive rate at a fixed threshold, power at
+a fixed FPR, and whether a stated confidence means anything. Doing that
+properly means a genotype-level simulation with FLEX inside the loop, which
+needs cluster time and is not attempted here.
 
-![calibration](figures/calibration.png)
-
-One number is worth carrying forward: **at a matched FPR of 0.001, gating on
-direction of effect raises power from 0.24 to 0.63**, because at a stringent
-threshold the surviving errors are not nulls — they are causal genes whose
-biology makes knock-down the wrong move.
-
-The real-data version of the same point is stronger. For HSD17B13 the signed
-betas on serum ALT disagree across alleles:
+The real-data version of the point it would make is already visible. For
+HSD17B13 the signed betas on serum ALT disagree across alleles:
 
 | Variant | Effect allele | Effect on ALT | p |
 |---|---|---|---|
@@ -247,9 +243,8 @@ betas on serum ALT disagree across alleles:
 
 Knock-down is the right direction only because the loss-of-function splice
 allele is the one that lowers ALT. A rule reading significance alone has a
-coin flip on the most important question in the dossier.
-
----
+coin flip on the most important question in the dossier — which is why the
+direction gate sits where it does in the pipeline.
 
 ## Limitations
 
@@ -257,12 +252,9 @@ coin flip on the most important question in the dossier.
   against the API. The two dossiers in `results/dossiers/` were produced by a
   model in the loop using these same tools and output contract — not by that
   script.
-- **The calibration is a sketch.** It sits at the evidence layer, so it grades
-  the decision rule and not FLEX; proximity there is a clean in/out-of-pathway
-  split, more informative than the real expansion (median 289 genes); and the
-  four rules are logistic in the evidence, so their near-zero calibration error
-  is a floor, not a finding. The version worth doing drives a genotype-level
-  simulator and runs FLEX inside the loop.
+- **No calibration.** Nothing here measures false-positive rate or power, so
+  the verdicts are auditable but not yet scored. That is the first thing the
+  project needs next.
 - **This is recall, not discovery.** The labels are known drugs, and a model
   has read about them. A clean test needs a time split on evidence dates.
 - **No negatives.** The benchmark holds successes and ongoing programmes only,

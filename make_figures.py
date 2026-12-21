@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Redraw figures/ from results/.  python make_figures.py"""
+"""Redraw figures/recovery.png from results/.  python make_figures.py"""
 import csv
 import json
 import os
@@ -7,10 +7,6 @@ import os
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-import numpy as np
-
-import calibration
-import simworld
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 FIG = os.path.join(HERE, "figures")
@@ -105,42 +101,6 @@ def recovery():
     print("wrote figures/recovery.png")
 
 
-def calib():
-    sweep = json.load(open(f"{RES}/calibration_sweep.json"))
-    simworld.RHO = sweep["params"]["RHO"]
-    hard = {k: v for k, v in sweep["params"].items()
-            if k not in ("RHO", "k", "seeds")}
-    seeds = sweep["params"]["seeds"]
-    pooled = [r for s in seeds for r in simworld.simulate_world(seed=s, **hard)]
-    truth = np.array([r["valid_target"] for r in pooled], bool)
-    fig, ax = plt.subplots(1, 3, figsize=(15, 4.2))
-    for name, fn in simworld.RULES.items():
-        conf = np.array([fn(r) for r in pooled])
-        fpr, tpr, _, auc = calibration.roc(conf, truth)
-        ax[0].plot(fpr, tpr, label=f"{name} ({auc:.3f})", lw=1.6)
-    ax[0].set_xscale("log"); ax[0].set_xlim(1e-4, 1)
-    ax[0].set_xlabel("false positive rate"); ax[0].set_ylabel("power")
-    ax[0].set_title("ROC, clean null"); ax[0].legend(fontsize=7.5); ax[0].grid(alpha=.3)
-    for key, xkey, panel, title in (("independent_inflation", "inflation", 1,
-                                     "Independent inflation"),
-                                    ("shared_confounder", "confounder_sd", 2,
-                                     "Shared confounder (both statistics)")):
-        for name in simworld.RULES:
-            xs = sorted({r[xkey] for r in sweep[key]})
-            ys = [np.mean([r["fpr"] for r in sweep[key]
-                           if r["rule"] == name and r[xkey] == x]) for x in xs]
-            ax[panel].plot(xs, ys, marker="o", label=name, lw=1.6)
-        ax[panel].axhline(0.001, ls="--", c="k", lw=1)
-        ax[panel].set_yscale("log"); ax[panel].set_xlabel(xkey.replace("_", " "))
-        ax[panel].set_ylabel("realised FPR"); ax[panel].set_title(title)
-        ax[panel].grid(alpha=.3); ax[panel].legend(fontsize=7.5)
-    plt.tight_layout(); plt.savefig(f"{FIG}/calibration.png", dpi=160); plt.close()
-    print("wrote figures/calibration.png")
-
-
 if __name__ == "__main__":
     os.makedirs(FIG, exist_ok=True)
-    if os.path.exists(f"{RES}/evidence_lines.csv"):
-        recovery()
-    if os.path.exists(f"{RES}/calibration_sweep.json"):
-        calib()
+    recovery()

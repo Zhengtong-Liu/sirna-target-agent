@@ -97,9 +97,33 @@ def main():
         print(f"  NOT RANKED -- no genetic evidence for this gene under this term")
         print(f"  (top gene for the term: {rk['rows'][0][2] if rk['rows'] else 'n/a'})")
 
+    b1 = el.b1_opentargets_term(ens, did)   # needed by Line A's constraint call
+
+    # --- line A -------------------------------------------------------
+    section("LINE A  gene-level evidence")
+    tr = flex_tool.trait_map().get(did)
+    fx = flex_tool.flex_gene_h2(gene, tr) if tr else {
+        "available": False,
+        "reason": "no biomarker trait mapped for this indication"}
+    if fx.get("rows"):
+        r = fx["rows"][0]
+        print(f"  A1 FLEX ({tr}): h2={r['h2_gene']} se={r['se']} p={r['p']} "
+              f"cond_sig={r['cond_significant']}")
+    else:
+        print(f"  A1 FLEX: not available -- {fx.get('reason') or fx.get('note')}")
+    con = el.a2_constraint(ens, b1["rows"])
+    print(f"  A2 LOEUF={con['loeuf']}  safety_events={con['safety_events'][:3]}")
+    if con["predictors"]:
+        print("     in-silico on lead variants: "
+              + ", ".join(f"{k} max={v['max']:.3g}"
+                          for k, v in con["predictors"].items()))
+    ann = el.a3_annotations(gene)
+    print("  A3 local annotations: "
+          + (json.dumps(ann.get("values")) if ann.get("found")
+             else ann.get("reason", "none found")))
+
     # --- line B -------------------------------------------------------
     section("LINE B  association evidence")
-    b1 = el.b1_opentargets_term(ens, did)
     print(f"  B1 Open Targets, this term: {b1['n_total']} rows")
     for src, v in sorted(b1["by_source"].items()):
         print(f"       {src:<22} n={v['n']:<4} best p={v['best_p']}")
@@ -136,27 +160,6 @@ def main():
         print(f"       {n['rel']:<7} {n['name'][:38]:<39} n={n['n']} best p={n['best_p']}")
     if not nb:
         print("       (no neighbouring term carries evidence)")
-
-    # --- line A -------------------------------------------------------
-    section("LINE A  gene-level evidence")
-    tr = flex_tool.trait_map().get(did)
-    fx = flex_tool.flex_gene_h2(gene, tr) if tr else {"available": False,
-                                                      "reason": "no biomarker trait mapped for this indication"}
-    if fx.get("rows"):
-        r = fx["rows"][0]
-        print(f"  A1 FLEX ({tr}): h2={r['h2_gene']} se={r['se']} p={r['p']} "
-              f"cond_sig={r['cond_significant']}")
-    else:
-        print(f"  A1 FLEX: not available -- {fx.get('reason') or fx.get('note')}")
-    con = el.a2_constraint(ens, b1["rows"])
-    print(f"  A2 LOEUF={con['loeuf']}  safety_events={con['safety_events'][:3]}")
-    if con["predictors"]:
-        print(f"     in-silico on lead variants: "
-              + ", ".join(f"{k} max={v['max']:.3g}" for k, v in con["predictors"].items()))
-    ann = el.a3_annotations(gene)
-    print(f"  A3 local annotations: "
-          + (json.dumps(ann.get('values')) if ann.get("found") else
-             ann.get("reason", "none found")))
 
     # --- pathway ------------------------------------------------------
     section("PATHWAY STEP  proximity to the genetics-implicated genes")

@@ -1,13 +1,14 @@
 {
  "n_pairs": 49,
+ "n_ranked_by_baseline": 26,
  "n_missed": 23,
- "recovery": {
-  "b2_ok": 3,
-  "b3_ok": 6,
-  "flex_ok": 2,
-  "prox_ok": 16
+ "recovery_by_layer": {
+  "pathway_proximity": 16,
+  "ontology_ladder_b3": 6,
+  "gwas_catalog_by_gene_b2": 3,
+  "flex_exome_wide_a1": 2
  },
- "recovered_any": 17,
+ "n_recovered_by_any": 17,
  "unrecovered": [
   [
    "ANGPTL3",
@@ -33,5 +34,6 @@
    "TTR",
    "polyneuropathy"
   ]
- ]
+ ],
+ "note": "b2 is credited only when the GWAS Catalog trait name shares a word with the indication, so it is a floor set by that matcher rather than by the source."
 }

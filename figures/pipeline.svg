@@ -1,112 +1,95 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 820" width="1040" height="820" font-family="Arial, Helvetica, sans-serif">
-<rect width="1040" height="820" fill="#ffffff"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 470" width="1120" height="470" font-family="Arial, Helvetica, sans-serif">
+<rect width="1120" height="470" fill="#ffffff"/>
 <defs>
-  <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-    <path d="M0,0 L10,5 L0,10 z" fill="#333"/>
-  </marker>
+  <marker id="a" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#555"/></marker>
 </defs>
 <style>
-  .t{font-size:15px;fill:#111;font-weight:bold}
-  .s{font-size:12.5px;fill:#222}
-  .m{font-size:11.5px;fill:#666}
-  .fix{font-size:11.5px;fill:#0b6b3a;font-weight:bold}
-  .box{fill:#fff;stroke:#333;stroke-width:1.4}
-  .soft{fill:#f7f7f7;stroke:#bbb;stroke-width:1.1}
-  .ev{fill:#f2f7fb;stroke:#4a7ea8;stroke-width:1.3}
-  .ge{fill:#fbf6f0;stroke:#b07d3a;stroke-width:1.3}
-  .dec{fill:#f4f0f8;stroke:#6b4a8f;stroke-width:1.4}
-  .ln{stroke:#333;stroke-width:1.4;fill:none;marker-end:url(#a)}
-  .lnq{stroke:#999;stroke-width:1.1;fill:none;stroke-dasharray:4 3;marker-end:url(#a)}
+  .title{font-size:17px;font-weight:bold;fill:#111}
+  .deck{font-size:11.5px;fill:#666}
+  .lh{font-size:12.5px;font-weight:bold;fill:#111}
+  .ls{font-size:9.5px;fill:#888}
+  .row{font-size:10.5px;fill:#111}
+  .fix{font-size:9.5px;font-weight:bold;fill:#1a7a4c}
+  .ct{font-size:12px;font-weight:bold;fill:#111}
+  .cb{font-size:10px;fill:#444}
+  .note{font-size:9.5px;fill:#888}
+  .laneA{fill:#fdf8f2;stroke:#b07d3a;stroke-width:1.4}
+  .laneB{fill:#f3f7fb;stroke:#4a7ea8;stroke-width:1.4}
+  .item{fill:#ffffff;stroke:#ddd;stroke-width:1}
+  .inbox{fill:#ffffff;stroke:#333;stroke-width:1.5}
+  .step{fill:#ffffff;stroke:#333;stroke-width:1.4}
+  .gate{fill:#f6f2fa;stroke:#6b4a8f;stroke-width:1.6}
+  .out{fill:#e9f5ee;stroke:#1a7a4c;stroke-width:1.6}
+  .ln{stroke:#555;stroke-width:1.5;fill:none;marker-end:url(#a)}
 </style>
 
-<text x="20" y="30" class="t" font-size="17">siRNA target evaluation — pipeline</text>
-<text x="20" y="50" class="m">Two independent lines of evidence, then a pathway step and a direction check. Green notes mark which baseline miss each layer fixes.</text>
+<text x="30" y="28" class="title">siRNA target evaluation — pipeline</text>
+<text x="30" y="48" class="deck">Two lines of evidence are read independently, then a pathway step, a direction gate, and a dossier that can be checked claim by claim.</text>
 
-<rect x="400" y="70" width="240" height="40" rx="5" class="box"/>
-<text x="520" y="95" class="t" text-anchor="middle">gene + indication</text>
+<rect x="30" y="198" width="152" height="54" rx="6" class="inbox"/>
+<text x="106" y="222" class="ct" text-anchor="middle">gene +</text>
+<text x="106" y="240" class="ct" text-anchor="middle">indication</text>
+<text x="30" y="276" class="note">clinical precedent is held</text>
+<text x="30" y="289" class="note">out — it is the label</text>
 
-<path class="ln" d="M520,110 L520,140"/>
-
-<!-- LINE B -->
-<rect x="40" y="140" width="470" height="210" rx="6" class="ev"/>
-<text x="60" y="163" class="t">LINE B — association</text>
-<text x="60" y="181" class="m">does the data tie this gene to this trait?</text>
-
-<rect x="58" y="190" width="434" height="36" rx="4" class="soft"/>
-<text x="70" y="205" class="s" font-weight="bold">B1  Open Targets, this disease term</text>
-<text x="70" y="220" class="m">gwas_credible_sets · gene_burden (ExWAS/SAIGE: AZ PheWAS, CVDI) · ClinVar · panels</text>
-
-<rect x="58" y="230" width="434" height="36" rx="4" class="soft"/>
-<text x="70" y="245" class="s" font-weight="bold">B2  GWAS Catalog, queried BY GENE across all traits</text>
-<text x="70" y="260" class="fix">fixes miss 2 (term granularity) + miss 3 (endpoint vs biomarker)</text>
-
-<rect x="58" y="270" width="434" height="36" rx="4" class="soft"/>
-<text x="70" y="285" class="s" font-weight="bold">B3  Ontology ladder — parent / child terms</text>
-<text x="70" y="300" class="m">same query one level up or down</text>
-
-<rect x="58" y="310" width="434" height="36" rx="4" class="soft"/>
-<text x="70" y="325" class="s" font-weight="bold">B4  FinnGen R12 PheWAS — ~2,500 endpoints</text>
-<text x="70" y="340" class="fix">the only source here independent of UK Biobank</text>
+<path class="ln" d="M182,214 L211,146"/>
+<path class="ln" d="M182,238 L211,292"/>
 
 <!-- LINE A -->
-<rect x="530" y="140" width="470" height="210" rx="6" class="ge"/>
-<text x="550" y="163" class="t">LINE A — gene level</text>
-<text x="550" y="181" class="m">what kind of gene is this, independent of the trait?</text>
+<rect x="215" y="86" width="430" height="116" rx="7" class="laneA"/>
+<text x="229" y="106" class="lh">LINE A — the gene itself</text>
+<text x="229" y="119" class="ls">what kind of gene is this, before any trait is named</text>
+<rect x="229" y="126" width="402" height="22" rx="3" class="item"/>
+<text x="238" y="141" class="row">A1  FLEX gene-level h² — rare + ultra-rare bins</text>
+<rect x="229" y="152" width="402" height="22" rx="3" class="item"/>
+<text x="238" y="167" class="row">A2  LOEUF · AlphaMissense / SIFT / GERP</text>
+<rect x="229" y="178" width="402" height="22" rx="3" class="item"/>
+<text x="238" y="193" class="row">A3  PrimateAI · background-selection B  (local table)</text>
 
-<rect x="548" y="190" width="434" height="36" rx="4" class="soft"/>
-<text x="560" y="205" class="s" font-weight="bold">A1  FLEX gene-level h², rare + ultra-rare bins</text>
-<text x="560" y="220" class="fix">carries signal where no single variant is significant</text>
+<!-- LINE B -->
+<rect x="215" y="222" width="430" height="142" rx="7" class="laneB"/>
+<text x="229" y="242" class="lh">LINE B — the gene–trait link</text>
+<text x="229" y="255" class="ls">does the data tie this gene to this indication</text>
+<rect x="229" y="262" width="402" height="22" rx="3" class="item"/>
+<text x="238" y="277" class="row">B1  Open Targets, this term — credible sets, gene burden, ClinVar</text>
+<rect x="229" y="288" width="402" height="22" rx="3" class="item"/>
+<text x="238" y="303" class="row">B2  GWAS Catalog by gene — all traits, no disease term</text>
+<text x="625" y="303" class="fix" text-anchor="end">fixes miss 2</text>
+<rect x="229" y="314" width="402" height="22" rx="3" class="item"/>
+<text x="238" y="329" class="row">B3  Ontology ladder — parent / child terms</text>
+<rect x="229" y="340" width="402" height="22" rx="3" class="item"/>
+<text x="238" y="355" class="row">B4  FinnGen R12 — independent of UK Biobank</text>
+<text x="625" y="355" class="fix" text-anchor="end">replication</text>
 
-<rect x="548" y="230" width="434" height="36" rx="4" class="soft"/>
-<text x="560" y="245" class="s" font-weight="bold">A2  Constraint — LOEUF, AlphaMissense / SIFT / GERP</text>
-<text x="560" y="260" class="m">loss-of-function intolerance; knock-down tolerability</text>
+<text x="229" y="382" class="note">A1 and B1 both read UK Biobank: two estimands, not two disjoint datasets. B4 is the independent one.</text>
 
-<rect x="548" y="270" width="434" height="36" rx="4" class="soft"/>
-<text x="560" y="285" class="s" font-weight="bold">A3  PrimateAI, background-selection B  (local table)</text>
-<text x="560" y="300" class="m">not in Open Targets — plugs in from file</text>
+<path class="ln" d="M645,144 L671,146"/>
+<path class="ln" d="M645,292 L671,166"/>
 
-<text x="560" y="328" class="m">A1 and B1 both read UK Biobank: two estimands,</text>
-<text x="560" y="342" class="m">not two disjoint datasets. B4 is the independent one.</text>
+<!-- CHAIN -->
+<rect x="675" y="118" width="415" height="58" rx="6" class="step"/>
+<text x="689" y="138" class="ct">PATHWAY PROXIMITY</text>
+<text x="689" y="154" class="cb">seeds = top genetics genes for the indication; STRING + shared Reactome / GO</text>
+<text x="1076" y="170" class="fix" text-anchor="end">fixes miss 1</text>
 
-<path class="ln" d="M275,350 L275,378 L505,378 L505,398"/>
-<path class="ln" d="M765,350 L765,378 L535,378 L535,398"/>
+<path class="ln" d="M882,176 L882,192"/>
 
-<!-- PATHWAY -->
-<rect x="250" y="398" width="540" height="72" rx="6" class="box"/>
-<text x="270" y="420" class="t">PATHWAY STEP</text>
-<text x="270" y="438" class="s">seeds = top genetics genes for the indication → STRING proximity + shared Reactome / GO</text>
-<text x="270" y="457" class="fix">fixes miss 1 (pathway targets) — the only layer that reaches these</text>
+<rect x="675" y="194" width="415" height="66" rx="6" class="gate"/>
+<text x="689" y="214" class="ct">DIRECTION GATE</text>
+<text x="689" y="230" class="cb">knock-down mimics loss of function — does the protective allele</text>
+<text x="689" y="245" class="cb">lower the trait, or raise it?</text>
 
-<path class="ln" d="M520,470 L520,498"/>
+<path class="ln" d="M882,260 L882,276"/>
 
-<!-- DIRECTION -->
-<rect x="250" y="498" width="540" height="72" rx="6" class="dec"/>
-<text x="270" y="520" class="t">DIRECTION CHECK</text>
-<text x="270" y="538" class="s">knock-down mimics loss of function — is LoF protective, or does LoF cause the disease?</text>
-<text x="270" y="557" class="fix">largest single gain in the calibration sketch: power 0.24 → 0.63 at FPR 0.001</text>
+<rect x="675" y="278" width="415" height="58" rx="6" class="step"/>
+<text x="689" y="298" class="ct">DOSSIER</text>
+<text x="689" y="314" class="cb">nominate / deprioritise / reject — every claim names its source ID</text>
 
-<path class="ln" d="M520,570 L520,598"/>
+<path class="ln" d="M882,336 L882,352"/>
 
-<!-- DOSSIER -->
-<rect x="250" y="598" width="540" height="76" rx="6" class="box"/>
-<text x="270" y="620" class="t">DOSSIER — nominate / deprioritise / reject</text>
-<text x="270" y="638" class="s">every claim names the source ID it rests on, and any number it states</text>
-<text x="270" y="657" class="m">structured output is what makes the checks below mechanical</text>
-
-<path class="ln" d="M400,674 L400,700 L240,700 L240,724"/>
-<path class="ln" d="M640,674 L640,700 L800,700 L800,724"/>
-
-<rect x="60" y="724" width="360" height="68" rx="6" class="box"/>
-<text x="80" y="746" class="t">GROUNDING  — is it real?</text>
-<text x="80" y="764" class="s">re-query every cited ID: evidence, study, variant,</text>
-<text x="80" y="781" class="s">PMID, Reactome, GO, interaction, GWAS Catalog, FLEX</text>
-
-<rect x="620" y="724" width="360" height="68" rx="6" class="box"/>
-<text x="640" y="746" class="t">CALIBRATION  — is it right?</text>
-<text x="640" y="764" class="s">simulated world, known truth: FPR at fixed threshold,</text>
-<text x="640" y="781" class="s">power at fixed FPR, calibration of stated confidence</text>
-
-<path class="lnq" d="M250,434 L150,434 L150,350"/>
-<text x="96" y="398" class="m">clinical precedent</text>
-<text x="96" y="412" class="m">held out (label)</text>
+<rect x="675" y="354" width="415" height="62" rx="6" class="out"/>
+<text x="689" y="374" class="ct">GROUNDING</text>
+<text x="689" y="390" class="cb">re-query every cited ID — evidence, study, variant, pathway, GO,</text>
+<text x="689" y="405" class="cb">interaction, GWAS Catalog, FinnGen, FLEX, and absences</text>
 </svg>

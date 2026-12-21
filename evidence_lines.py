@@ -1,11 +1,17 @@
 """Two independent lines of evidence for a gene-indication pair.
 
-The calibration run showed why this matters: a rule resting on one statistic
-drifted 25x off its nominal FPR under inflation, while a rule requiring two
-independent lines to be jointly extreme held at target. So the evidence layer
-is organised as two lines rather than one blended score.
+The evidence layer is organised as two lines rather than one blended score,
+so that each can clear its own bar independently and a verdict can say which
+line carried it.
 
-Line B -- association: does the data tie this gene to this trait?
+Line A -- the gene itself: what kind of gene is this, before any trait?
+  A1  FLEX gene-level h2, with the rare and ultra-rare bins. Carries signal
+      where no single variant is significant.
+  A2  Constraint and in-silico scores: LOEUF (LoF intolerance) and the
+      AlphaMissense / SIFT / GERP values on the lead variants.
+  A3  Pluggable local scores (PrimateAI, background-selection B).
+
+Line B -- the gene-trait link: does the data tie this gene to this trait?
   B1  Open Targets, for the exact disease term, split by datasource:
         gwas_credible_sets   GWAS Catalog-derived, fine-mapped
         gene_burden          ExWAS / SAIGE-GENE-style burden, and the rows
@@ -16,24 +22,16 @@ Line B -- association: does the data tie this gene to this trait?
         eva / clingen / genomics_england / gene2phenotype / orphanet
                              curated and clinical variant evidence
   B2  GWAS Catalog, queried **by gene across all traits**. This is the fix for
-      two of the three miss types, and it is structural rather than a patch:
-      asking "what is this gene associated with" instead of "is this gene
-      associated with term X" sidesteps both disease-term granularity and the
-      endpoint-vs-biomarker gap.
+      the wrong-handle miss, and it is structural rather than a patch: asking
+      "what is this gene associated with" instead of "is this gene associated
+      with term X" sidesteps both a sparse term and a saturated one.
   B3  Ontology ladder: the same Open Targets query run on the term's parents
       and children, for when evidence sits one level up or down.
-  B4  FinnGen release 12 PheWAS, per gene region, across ~2,500 endpoints.
+  B4  FinnGen R12 PheWAS, per gene region, across ~2,500 endpoints.
       A second biobank matters here for a reason the other sources cannot
       supply: B1's burden evidence and A1's FLEX estimates both read UK
       Biobank, so a FinnGen hit is the one piece of genuinely independent
       replication in the stack.
-
-Line A -- gene-level: what kind of gene is this, independent of the trait?
-  A1  FLEX gene-level h2 for the matched biomarker trait, with the rare and
-      ultra-rare bins. Carries signal where no single variant is significant.
-  A2  Constraint and in-silico scores: LOEUF (LoF intolerance) and the
-      AlphaMissense / SIFT / GERP values on the lead variants.
-  A3  Pluggable local scores (PrimateAI, background-selection B).
 
 A1 is not independent of B in the strict sense -- both read UK Biobank -- but
 it is a different estimand (variance explained vs per-variant significance)
