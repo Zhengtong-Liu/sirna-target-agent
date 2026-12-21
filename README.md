@@ -83,20 +83,20 @@ auditable against the cited study.
 
 | # | Failure mode | Example | Evidence at the queried term | Recovered by |
 |---|---|---|---|---|
-| 1 | **Absent** — no association anywhere | HAO1 / primary hyperoxaluria | 0 rows; and none in GWAS Catalog or FinnGen either | pathway proximity **only** (STRING 0.985 to AGXT) |
-| 2 | **Sparse term** — the node is nearly empty | HSD17B13 / MASH | 0 rows; the whole term holds 4 genes | query **by gene**, or step **up** the ontology |
-| 3 | **Saturated term** — diluted, not absent | APOC3 / cardiovascular disorder | **p = 2e-29, real** — but rank 902 of 3000 | score against the **biomarker on the causal path** |
+| 1 | **The target is not the gene genetics names** | HAO1 / primary hyperoxaluria | 0 rows — and none in GWAS Catalog or FinnGen either | pathway proximity **only** (STRING 0.985 to AGXT) |
+| 2 | **The disease term is the wrong handle** | HSD17B13 / MASH · APOC3 / cardiovascular disorder | 0 rows · a real p = 2e-29 ranked 902 of 3000 | query the gene **across all traits** |
 
-2 and 3 look alike — in both the useful evidence is "somewhere else" — but
-they are opposite failures, and the diagnostic is one question: *does the gene
-have any evidence at the term at all?* HSD17B13 has none. APOC3 has a credible
-set at p = 2e-29 and is still buried, because 901 genes score higher. The
-fixes differ accordingly: stepping **up** the ontology rescues case 2 and makes
-case 3 worse, since a broader term only adds competitors.
+Case 2 covers two opposite-looking failures with one remedy. A term can be
+**sparse** — MASH holds 4 genes in total, so there is nothing to rank — or
+**saturated**: cardiovascular disorder holds 3,000, so APOC3's genuine
+p = 2e-29 still comes 902nd. Both are fixed by asking what the gene is
+associated with instead of asking the term about every gene.
 
-Across the benchmark the split is visible: terms carrying ≤50 genes bury the
-known target in 17 of 22 pairs, while terms carrying ≥1,000 rank it in 8 of
-10. Sparse terms are the common failure; saturation bites rarely but hard.
+Worth keeping in mind that the two still behave differently under the ontology
+ladder: stepping **up** a sparse term rescues it (HSD17B13's parent carries
+p = 2e-9), while stepping up a saturated one makes it worse, since a broader
+term only adds competitors. Across the benchmark, terms with ≤50 genes bury
+the known target in 17 of 22 pairs; terms with ≥1,000 rank it in 8 of 10.
 
 Of the 26 pairs the baseline *does* rank, only **12 have a second independent
 line**. Half the known targets rest on one line of evidence — worth knowing
