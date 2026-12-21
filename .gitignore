@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.DS_Store
+.venv/
+# Large FLEX results table: not redistributable, see data/README.md
+data/flex_results.tsv
+data/gene_annotations.tsv

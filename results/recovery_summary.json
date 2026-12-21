@@ -1,0 +1,37 @@
+{
+ "n_pairs": 49,
+ "n_missed": 23,
+ "recovery": {
+  "b2_ok": 3,
+  "b3_ok": 6,
+  "flex_ok": 2,
+  "prox_ok": 16
+ },
+ "recovered_any": 17,
+ "unrecovered": [
+  [
+   "ANGPTL3",
+   "cardiovascular disorder"
+  ],
+  [
+   "C5",
+   "myasthenia gravis"
+  ],
+  [
+   "C5",
+   "paroxysmal nocturnal hemoglobinuria"
+  ],
+  [
+   "LDHA",
+   "primary hyperoxaluria type 1"
+  ],
+  [
+   "TRPV1",
+   "dry eye syndrome"
+  ],
+  [
+   "TTR",
+   "polyneuropathy"
+  ]
+ ]
+}

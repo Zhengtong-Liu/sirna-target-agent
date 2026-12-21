@@ -1,0 +1,50 @@
+gene,disease,disease_id,genetics_rank,in_seed_set,nearest_seed,max_interaction_score,rank_in_expansion,expansion_size,n_shared_reactome,shared_reactome,n_shared_go_bp
+AGT,hypertensive disorder,MONDO_0005044,35,False,APOE,0.853,154,343,0,,9
+ALAS1,Acute hepatic porphyria,Orphanet_95157,,False,ALAD,0.991,13,187,2,Heme biosynthesis,17
+ALAS1,hepatic porphyria,MONDO_0002520,,False,ALAD,0.991,17,336,9,Heme biosynthesis; Mitochondrial protein degradation,20
+ANGPTL3,cardiovascular disorder,MONDO_0004995,,False,,,,531,0,,6
+ANGPTL3,familial chylomicronemia syndrome,MONDO_0018637,25,False,LPL,0.993,12,209,4,Assembly of active LPL and LIPC lipase complexes,18
+ANGPTL3,familial hypercholesterolemia,MONDO_0005439,96,False,APOB,0.877,114,312,0,,13
+ANGPTL3,familial partial lipodystrophy,MONDO_0020088,,False,,,,454,1,Assembly of active LPL and LIPC lipase complexes,8
+ANGPTL3,homozygous familial hypercholesterolemia,MONDO_0018328,,False,APOB,0.877,45,135,0,,8
+ANGPTL3,hypertriglyceridemia,MONDO_0005347,7,True,,,,185,5,Assembly of active LPL and LIPC lipase complexes; NR1H2 & NR1H3 regulate gene expression linked to lipogenesis,20
+ANGPTL3,inherited lipid metabolism disorder,MONDO_0002525,171,False,LPL,0.993,15,252,1,Assembly of active LPL and LIPC lipase complexes,7
+ANGPTL3,non-alcoholic fatty liver,EFO_1001248,88,False,LPL,0.993,27,314,3,Assembly of active LPL and LIPC lipase complexes,18
+ANGPTL3,type 2 diabetes mellitus,MONDO_0005148,,False,,,,391,0,,5
+APOB,cardiovascular disorder,MONDO_0004995,25,False,APOE,0.999,3,531,8,Cell surface interactions at the vascular wall; Chylomicron assembly; Chylomicron clearance; Chylomicron remodeling; Post-translational protein phosphorylation; Regulation of Insulin-like Growth Facto,7
+APOB,familial hypercholesterolemia,MONDO_0005439,4,True,,,,312,39,Cargo recognition for clathrin-mediated endocytosis; Cell surface interactions at the vascular wall; Chylomicron assembly; Chylomicron clearance; Chylomicron remodeling; Clathrin-mediated endocytosis;,20
+APOC3,cardiovascular disorder,MONDO_0004995,902,False,APOE,0.999,25,531,4,Chylomicron assembly; Chylomicron remodeling; HDL remodeling; Retinoid metabolism and transport,12
+APOC3,familial chylomicronemia syndrome,MONDO_0018637,36,False,APOC2,0.999,2,209,9,Chylomicron assembly; Chylomicron remodeling; HDL remodeling; Retinoid metabolism and transport,20
+APOC3,familial lipoprotein lipase deficiency,MONDO_0009387,35,False,APOE,0.999,4,281,7,Chylomicron assembly; Chylomicron remodeling; HDL remodeling; Retinoid metabolism and transport,20
+APOC3,hypertriglyceridemia,MONDO_0005347,9,True,,,,185,7,Chylomicron assembly; Chylomicron remodeling; HDL remodeling; Retinoid metabolism and transport,20
+C5,age-related macular degeneration,MONDO_0005150,,False,C3,0.974,61,341,6,Activation of C3 and C5; G alpha (i) signalling events; Peptide ligand-binding receptors; Regulation of Complement cascade,11
+C5,atrophic macular degeneration,EFO_1001492,,False,C9,0.999,4,322,8,Activation of C3 and C5; G alpha (i) signalling events; Peptide ligand-binding receptors; Regulation of Complement cascade; Terminal pathway of complement,14
+C5,myasthenia gravis,MONDO_0009688,,False,,,,214,0,,3
+C5,paroxysmal nocturnal hemoglobinuria,MONDO_0100244,,False,,,,33,0,,0
+CFB,IgA glomerulonephritis,MONDO_0005342,,False,CFH,0.961,25,258,1,Regulation of Complement cascade,3
+HAO1,Hyperoxaluria,HP_0003159,,False,AGXT,0.985,8,84,2,Glyoxylate metabolism and glycine degradation; Peroxisomal protein import,1
+HAO1,primary hyperoxaluria,MONDO_0002474,,False,AGXT,0.985,8,106,4,Glyoxylate metabolism and glycine degradation; Peroxisomal protein import,1
+HAO1,primary hyperoxaluria type 1,MONDO_0009823,,False,AGXT,0.985,8,60,2,Glyoxylate metabolism and glycine degradation; Peroxisomal protein import,1
+HSD17B13,metabolic dysfunction-associated steatohepatitis,MONDO_0007027,,False,PNPLA3,0.878,49,135,0,,1
+KLKB1,hereditary angioedema,MONDO_0019623,,False,KNG1,0.999,4,253,11,"Activation of Matrix Metalloproteinases; Defective SERPING1 causes hereditary angioedema; Defective factor XII causes hereditary angioedema; FXIIa activates plasma kallikrein-kinin system; FXIIa, PKa-",6
+LDHA,primary hyperoxaluria type 1,MONDO_0009823,,False,,,,60,0,,0
+LPA,cardiovascular disorder,MONDO_0004995,41,False,APOE,0.971,85,531,0,,0
+LPA,hyperlipoproteinemia,MONDO_0037748,22,False,APOB,0.999,8,289,2,LDL remodeling,4
+PCSK9,Hypercholesterolemia,HP_0003124,4,True,,,,224,7,LDL clearance; Post-translational protein phosphorylation; Regulation of Insulin-like Growth Factor (IGF) transport and uptake by Insulin-like Growth Factor Binding Proteins (IGFBPs); VLDLR internalis,20
+PCSK9,cardiovascular disorder,MONDO_0004995,23,False,SORT1,0.866,233,531,2,Post-translational protein phosphorylation; Regulation of Insulin-like Growth Factor (IGF) transport and uptake by Insulin-like Growth Factor Binding Proteins (IGFBPs),3
+PCSK9,familial hypercholesterolemia,MONDO_0005439,3,True,,,,312,11,LDL clearance; Post-translational protein phosphorylation; Regulation of Insulin-like Growth Factor (IGF) transport and uptake by Insulin-like Growth Factor Binding Proteins (IGFBPs); VLDLR internalis,20
+PCSK9,inherited lipid metabolism disorder,MONDO_0002525,40,False,LDLR,0.999,1,252,1,LDL clearance,5
+SERPINA1,Hepatic fibrosis,HP_0001395,,False,,,,342,1,Platelet degranulation ,0
+SERPINA1,alpha 1-antitrypsin deficiency,MONDO_0013282,1,True,,,,64,6,COPII-mediated vesicle transport; Cargo concentration in the ER; Neutrophil degranulation; Platelet degranulation ; Post-translational protein phosphorylation; Regulation of Insulin-like Growth Factor,0
+SERPINA1,cirrhosis of liver,MONDO_0005155,2,True,,,,490,7,COPII-mediated vesicle transport; Cargo concentration in the ER; Neutrophil degranulation; Platelet degranulation ; Post-translational protein phosphorylation; Regulation of Insulin-like Growth Factor,0
+SERPINA1,liver disorder,MONDO_0005154,61,False,,,,179,0,,0
+SERPINC1,hemophilia,MONDO_0018660,,False,F9,0.999,3,197,13,Amplification and propagation of coagulation cascade; Initiation of coagulation cascade; Regulation of clotting cascade,5
+SERPINC1,hemophilia A,MONDO_0010602,,False,F9,0.999,2,187,9,Amplification and propagation of coagulation cascade; Initiation of coagulation cascade; Regulation of clotting cascade,3
+SERPINC1,hemophilia B,MONDO_0010604,,False,F9,0.999,1,35,6,Amplification and propagation of coagulation cascade; Initiation of coagulation cascade; Regulation of clotting cascade,2
+SOD1,amyotrophic lateral sclerosis,MONDO_0004976,2,True,,,,503,4,Detoxification of Reactive Oxygen Species; Gene and protein expression by JAK-STAT signaling after Interleukin-12 stimulation; Platelet degranulation ,20
+TRPV1,dry eye syndrome,MONDO_0006733,,False,,,,309,0,,4
+TTR,amyloidosis,MONDO_0019065,2,True,,,,504,13,Amyloid fiber formation; Defective visual phototransduction due to STRA6 loss of function; Neutrophil degranulation; Non-integrin membrane-ECM interactions; Retinoid metabolism and transport; The cano,3
+TTR,cardiomyopathy,MONDO_0004994,141,False,,,,486,1,Neutrophil degranulation,0
+TTR,hereditary ATTR amyloidosis,EFO_0700065,1,True,,,,310,10,Amyloid fiber formation; Defective visual phototransduction due to STRA6 loss of function; Neutrophil degranulation; Non-integrin membrane-ECM interactions; Retinoid metabolism and transport; The cano,2
+TTR,hereditary amyloidosis,MONDO_0018634,1,True,,,,520,14,Amyloid fiber formation; Defective visual phototransduction due to STRA6 loss of function; Neutrophil degranulation; Non-integrin membrane-ECM interactions; Retinoid metabolism and transport; The cano,3
+TTR,polyneuropathy,MONDO_0001824,,False,,,,346,0,,0

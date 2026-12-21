@@ -1,0 +1,50 @@
+gene,disease,disease_id,stage,modality,drugs,label_source,rank,genetic_score,n_genes_with_genetics,list_capped,n_genes_any_evidence,top_gene,ensembl_id
+AGT,hypertensive disorder,MONDO_0005044,PHASE_2,siRNA,zilebesiran,hand,35,0.9012,3000,True,10293,FGF5,ENSG00000135744
+ALAS1,Acute hepatic porphyria,Orphanet_95157,APPROVAL,siRNA,givosiran,chembl,,0.0,5,False,495,PPOX,ENSG00000023330
+ALAS1,hepatic porphyria,MONDO_0002520,APPROVAL,siRNA,givosiran,chembl,,0.0,14,False,2179,UROD,ENSG00000023330
+ANGPTL3,cardiovascular disorder,MONDO_0004995,PHASE_2,ASO,vupanorsen,chembl,,0.0,3000,True,18454,SH2B3,ENSG00000132855
+ANGPTL3,familial chylomicronemia syndrome,MONDO_0018637,PHASE_2,ASO,vupanorsen,chembl,25,0.5347,123,False,1471,LPL,ENSG00000132855
+ANGPTL3,familial hypercholesterolemia,MONDO_0005439,PHASE_2,ASO,vupanorsen,chembl,96,0.2957,188,False,3232,LDLR,ENSG00000132855
+ANGPTL3,familial partial lipodystrophy,MONDO_0020088,PHASE_2,ASO,vupanorsen,chembl,,0.0,10,False,1899,LMNA,ENSG00000132855
+ANGPTL3,homozygous familial hypercholesterolemia,MONDO_0018328,PHASE_3,siRNA,zodasiran,hand,,0.0,5,False,1611,LDLR,ENSG00000132855
+ANGPTL3,hypertriglyceridemia,MONDO_0005347,PHASE_2,ASO+siRNA,solbinsiran;vupanorsen,chembl,7,0.6006,45,False,1843,APOA5,ENSG00000132855
+ANGPTL3,inherited lipid metabolism disorder,MONDO_0002525,PHASE_2,ASO,vupanorsen,chembl,171,0.7957,650,False,10096,LDLR,ENSG00000132855
+ANGPTL3,non-alcoholic fatty liver,EFO_1001248,PHASE_2,ASO,vupanorsen,chembl,88,0.3954,375,False,5761,PNPLA3,ENSG00000132855
+ANGPTL3,type 2 diabetes mellitus,MONDO_0005148,PHASE_2,ASO,vupanorsen,chembl,,0.0,3000,True,10206,FTO,ENSG00000132855
+APOB,cardiovascular disorder,MONDO_0004995,APPROVAL,ASO,mipomersen,chembl,25,0.9621,3000,True,18454,SH2B3,ENSG00000084674
+APOB,familial hypercholesterolemia,MONDO_0005439,APPROVAL,ASO,mipomersen,chembl,4,0.8958,188,False,3232,LDLR,ENSG00000084674
+APOC3,cardiovascular disorder,MONDO_0004995,APPROVAL,ASO,volanesorsen,chembl,902,0.7401,3000,True,18454,SH2B3,ENSG00000110245
+APOC3,familial chylomicronemia syndrome,MONDO_0018637,APPROVAL,ASO,olezarsen,chembl,36,0.4296,123,False,1471,LPL,ENSG00000110245
+APOC3,familial lipoprotein lipase deficiency,MONDO_0009387,APPROVAL,ASO+siRNA,olezarsen;plozasiran;volanesorsen,chembl,35,0.4296,123,False,732,LPL,ENSG00000110245
+APOC3,hypertriglyceridemia,MONDO_0005347,APPROVAL,ASO,volanesorsen,chembl,9,0.5632,45,False,1843,APOA5,ENSG00000110245
+C5,age-related macular degeneration,MONDO_0005150,PHASE_3,siRNA,cemdisiran,chembl,,0.0,286,False,3987,ARMS2,ENSG00000106804
+C5,atrophic macular degeneration,EFO_1001492,PHASE_3,siRNA,cemdisiran,chembl,,0.0,85,False,355,ARMS2,ENSG00000106804
+C5,myasthenia gravis,MONDO_0009688,PHASE_3,siRNA,cemdisiran,chembl,,0.0,233,False,2215,PTPN22,ENSG00000106804
+C5,paroxysmal nocturnal hemoglobinuria,MONDO_0100244,PHASE_3,siRNA,cemdisiran,chembl,,0.0,3,False,613,PIGA,ENSG00000106804
+CFB,IgA glomerulonephritis,MONDO_0005342,PHASE_3,ASO,sefaxersen,hand,,0.0,136,False,3034,TNFSF13,ENSG00000243649
+HAO1,Hyperoxaluria,HP_0003159,APPROVAL,siRNA,lumasiran,chembl,,0.0,5,False,193,AGXT,ENSG00000101323
+HAO1,primary hyperoxaluria,MONDO_0002474,APPROVAL,siRNA,lumasiran,chembl,,0.0,4,False,780,AGXT,ENSG00000101323
+HAO1,primary hyperoxaluria type 1,MONDO_0009823,APPROVAL,siRNA,lumasiran,chembl,,0.0,1,False,474,AGXT,ENSG00000101323
+HSD17B13,metabolic dysfunction-associated steatohepatitis,MONDO_0007027,PHASE_2,siRNA,rapirosiran,hand,,0.0,4,False,3750,PNPLA3,ENSG00000170509
+KLKB1,hereditary angioedema,MONDO_0019623,APPROVAL,ASO,donidalorsen,hand,,0.0,8,False,728,SERPING1,ENSG00000164344
+LDHA,primary hyperoxaluria type 1,MONDO_0009823,APPROVAL,siRNA,nedosiran,hand,,0.0,1,False,474,AGXT,ENSG00000134333
+LPA,cardiovascular disorder,MONDO_0004995,PHASE_3,ASO,pelacarsen,chembl,41,0.95,3000,True,18454,SH2B3,ENSG00000198670
+LPA,hyperlipoproteinemia,MONDO_0037748,PHASE_3,ASO,pelacarsen,chembl,22,0.727,283,False,3444,LDLR,ENSG00000198670
+PCSK9,Hypercholesterolemia,HP_0003124,APPROVAL,siRNA,inclisiran,chembl,4,0.9535,1130,False,2524,LDLR,ENSG00000169174
+PCSK9,cardiovascular disorder,MONDO_0004995,APPROVAL,siRNA,inclisiran,chembl,23,0.9631,3000,True,18454,SH2B3,ENSG00000169174
+PCSK9,familial hypercholesterolemia,MONDO_0005439,APPROVAL,siRNA,inclisiran,chembl,3,0.9189,188,False,3232,LDLR,ENSG00000169174
+PCSK9,inherited lipid metabolism disorder,MONDO_0002525,APPROVAL,siRNA,inclisiran,chembl,40,0.9327,650,False,10096,LDLR,ENSG00000169174
+SERPINA1,Hepatic fibrosis,HP_0001395,PHASE_3,siRNA,fazirsiran,hand,,0.0,8,False,3962,PKHD1,ENSG00000197249
+SERPINA1,alpha 1-antitrypsin deficiency,MONDO_0013282,PHASE_3,siRNA,belcesiran;fazirsiran,hand,1,0.8762,1,False,995,SERPINA1,ENSG00000197249
+SERPINA1,cirrhosis of liver,MONDO_0005155,PHASE_3,siRNA,fazirsiran,hand,2,0.9172,260,False,4731,PNPLA3,ENSG00000197249
+SERPINA1,liver disorder,MONDO_0005154,PHASE_3,siRNA,fazirsiran,hand,61,0.7657,3000,True,17325,ATP8B1,ENSG00000197249
+SERPINC1,hemophilia,MONDO_0018660,PHASE_3,siRNA,fitusiran,chembl,,0.0,10,False,730,F8,ENSG00000117601
+SERPINC1,hemophilia A,MONDO_0010602,PHASE_3,siRNA,fitusiran,chembl,,0.0,8,False,546,F8,ENSG00000117601
+SERPINC1,hemophilia B,MONDO_0010604,PHASE_3,siRNA,fitusiran,chembl,,0.0,2,False,260,F9,ENSG00000117601
+SOD1,amyotrophic lateral sclerosis,MONDO_0004976,APPROVAL,ASO,tofersen,chembl,2,0.9465,332,False,6329,TARDBP,ENSG00000142168
+TRPV1,dry eye syndrome,MONDO_0006733,PHASE_3,ASO,tivanisiran,chembl,,0.0,41,False,852,MLLT10,ENSG00000196689
+TTR,amyloidosis,MONDO_0019065,APPROVAL,ASO+siRNA,inotersen;patisiran;revusiran,chembl,2,0.9317,65,False,6069,APP,ENSG00000118271
+TTR,cardiomyopathy,MONDO_0004994,PHASE_3,siRNA,revusiran,chembl,141,0.7862,1873,False,10707,RYR2,ENSG00000118271
+TTR,hereditary ATTR amyloidosis,EFO_0700065,APPROVAL,ASO+siRNA,eplontersen;vutrisiran,chembl,1,0.964,8,False,1134,TTR,ENSG00000118271
+TTR,hereditary amyloidosis,MONDO_0018634,APPROVAL,ASO+siRNA,inotersen;patisiran;vutrisiran,chembl,1,0.964,34,False,3306,TTR,ENSG00000118271
+TTR,polyneuropathy,MONDO_0001824,APPROVAL,siRNA,vutrisiran,chembl,,0.0,30,False,777,KIF5A,ENSG00000118271

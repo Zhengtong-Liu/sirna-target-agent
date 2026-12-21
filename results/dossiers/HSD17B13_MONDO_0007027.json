@@ -1,0 +1,101 @@
+{
+ "gene": "HSD17B13",
+ "ensembl_id": "ENSG00000170509",
+ "disease_id": "MONDO_0007027",
+ "indication": "metabolic dysfunction-associated steatohepatitis",
+ "verdict": "nominate",
+ "confidence": 0.8,
+ "direction_of_effect": "The rs72613567-TA allele lowers serum ALT (beta 0.0408 unit decrease, p~1e-52). Reduced HSD17B13 therefore tracks the protective direction, so knock-down is the right direction. Note the opposite sign at rs10433937-T, which raises ALT: direction here depends on the allele, not on the gene, so a p-value alone would mislead.",
+ "claims": [
+  {
+   "text": "Open Targets returns no genetic evidence for HSD17B13 under the MASH term itself, which is why a per-gene score ranked it unplaced.",
+   "kind": "gap",
+   "source": {
+    "type": "absence",
+    "id": "opentargets"
+   },
+   "stated": {
+    "disease_id": "MONDO_0007027"
+   }
+  },
+  {
+   "text": "GWAS Catalog, queried by gene, associates HSD17B13 with abnormality of the liver at p~1e-69.",
+   "kind": "genetic_support",
+   "source": {
+    "type": "gwas_catalog",
+    "id": "GCST90476097"
+   },
+   "stated": {
+    "trait": "Abnormality of the liver",
+    "exponent": -69
+   }
+  },
+  {
+   "text": "The same query gives serum alanine aminotransferase at p~1e-54, the biomarker that tracks the MASH phenotype.",
+   "kind": "genetic_support",
+   "source": {
+    "type": "gwas_catalog",
+    "id": "GCST90479507"
+   },
+   "stated": {
+    "trait": "alanine aminotransferase",
+    "exponent": -54
+   }
+  },
+  {
+   "text": "FLEX gene-level heritability for ALT is exome-wide significant, so coding variation in this gene explains trait variance independently of any single lead variant.",
+   "kind": "flex",
+   "source": {
+    "type": "flex",
+    "id": "ala_at"
+   },
+   "stated": {
+    "h2_gene": 0.0018975716045051
+   }
+  },
+  {
+   "text": "LOEUF of 1.16 indicates the gene is loss-of-function tolerant, so knock-down is unlikely to be constrained.",
+   "kind": "liability",
+   "source": {
+    "type": "profile",
+    "id": "lof_constraint"
+   },
+   "stated": {
+    "loeuf": 1.1603000164031982
+   }
+  },
+  {
+   "text": "HSD17B13 interacts with PNPLA3, the top genetics gene for this indication, at a STRING score of 0.878.",
+   "kind": "pathway",
+   "source": {
+    "type": "interaction",
+    "id": "PNPLA3"
+   },
+   "stated": {
+    "score": 0.878
+   }
+  },
+  {
+   "text": "The rs72613567-TA allele is associated with a 0.0408 unit decrease in serum ALT, so the loss-of-function direction is the protective one.",
+   "kind": "direction",
+   "source": {
+    "type": "gwas_catalog",
+    "id": "GCST90019492"
+   },
+   "stated": {
+    "trait": "alanine aminotransferase",
+    "exponent": -52,
+    "effect_allele": "rs72613567-TA",
+    "beta": "0.0408 unit decrease"
+   }
+  },
+  {
+   "text": "Identifying TA as the splice loss-of-function allele rests on the published literature, not on the association rows retrieved here.",
+   "kind": "gap"
+  }
+ ],
+ "open_questions": [
+  "Whether the FLEX ALT signal survives conditional analysis (it does not at present)",
+  "Whether ALT is an adequate surrogate for the MASH endpoint"
+ ]
+}

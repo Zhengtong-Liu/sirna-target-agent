@@ -1,0 +1,40 @@
+disease_id	disease	flex_trait
+Orphanet_95157	Acute hepatic porphyria	
+HP_0001395	Hepatic fibrosis	ala_at
+HP_0003124	Hypercholesterolemia	ldl
+HP_0003159	Hyperoxaluria	
+MONDO_0005342	IgA glomerulonephritis	
+MONDO_0005150	age-related macular degeneration	
+MONDO_0013282	alpha 1-antitrypsin deficiency	ala_at
+MONDO_0019065	amyloidosis	
+MONDO_0004976	amyotrophic lateral sclerosis	
+EFO_1001492	atrophic macular degeneration	
+MONDO_0004994	cardiomyopathy	
+MONDO_0004995	cardiovascular disorder	
+MONDO_0005155	cirrhosis of liver	ala_at
+MONDO_0006733	dry eye syndrome	
+MONDO_0018637	familial chylomicronemia syndrome	triglycerides
+MONDO_0005439	familial hypercholesterolemia	ldl
+MONDO_0009387	familial lipoprotein lipase deficiency	triglycerides
+MONDO_0020088	familial partial lipodystrophy	
+MONDO_0018660	hemophilia	
+MONDO_0010602	hemophilia A	
+MONDO_0010604	hemophilia B	
+MONDO_0002520	hepatic porphyria	
+EFO_0700065	hereditary ATTR amyloidosis	
+MONDO_0018634	hereditary amyloidosis	
+MONDO_0019623	hereditary angioedema	
+MONDO_0018328	homozygous familial hypercholesterolemia	ldl
+MONDO_0037748	hyperlipoproteinemia	ldl
+MONDO_0005044	hypertensive disorder	bp_systolic
+MONDO_0005347	hypertriglyceridemia	triglycerides
+MONDO_0002525	inherited lipid metabolism disorder	ldl
+MONDO_0005154	liver disorder	ala_at
+MONDO_0007027	metabolic dysfunction-associated steatohepatitis	ala_at
+MONDO_0009688	myasthenia gravis	
+EFO_1001248	non-alcoholic fatty liver	ala_at
+MONDO_0100244	paroxysmal nocturnal hemoglobinuria	
+MONDO_0001824	polyneuropathy	
+MONDO_0002474	primary hyperoxaluria	
+MONDO_0009823	primary hyperoxaluria type 1	
+MONDO_0005148	type 2 diabetes mellitus	

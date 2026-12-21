@@ -1,0 +1,81 @@
+{
+ "gene": "HSD17B13",
+ "disease_id": "MONDO_0007027",
+ "n_claims": 8,
+ "counts": {
+  "verified": 7,
+  "uncited": 1
+ },
+ "grounding_rate": 0.875,
+ "claims": [
+  {
+   "claim": "Open Targets returns no genetic evidence for HSD17B13 under the MASH term itself, which is why a per-gene score ranked it unplaced.",
+   "source": {
+    "type": "absence",
+    "id": "opentargets"
+   },
+   "status": "verified",
+   "detail": ""
+  },
+  {
+   "claim": "GWAS Catalog, queried by gene, associates HSD17B13 with abnormality of the liver at p~1e-69.",
+   "source": {
+    "type": "gwas_catalog",
+    "id": "GCST90476097"
+   },
+   "status": "verified",
+   "detail": ""
+  },
+  {
+   "claim": "The same query gives serum alanine aminotransferase at p~1e-54, the biomarker that tracks the MASH phenotype.",
+   "source": {
+    "type": "gwas_catalog",
+    "id": "GCST90479507"
+   },
+   "status": "verified",
+   "detail": ""
+  },
+  {
+   "claim": "FLEX gene-level heritability for ALT is exome-wide significant, so coding variation in this gene explains trait variance independently of any single lead variant.",
+   "source": {
+    "type": "flex",
+    "id": "ala_at"
+   },
+   "status": "verified",
+   "detail": ""
+  },
+  {
+   "claim": "LOEUF of 1.16 indicates the gene is loss-of-function tolerant, so knock-down is unlikely to be constrained.",
+   "source": {
+    "type": "profile",
+    "id": "lof_constraint"
+   },
+   "status": "verified",
+   "detail": ""
+  },
+  {
+   "claim": "HSD17B13 interacts with PNPLA3, the top genetics gene for this indication, at a STRING score of 0.878.",
+   "source": {
+    "type": "interaction",
+    "id": "PNPLA3"
+   },
+   "status": "verified",
+   "detail": ""
+  },
+  {
+   "claim": "The rs72613567-TA allele is associated with a 0.0408 unit decrease in serum ALT, so the loss-of-function direction is the protective one.",
+   "source": {
+    "type": "gwas_catalog",
+    "id": "GCST90019492"
+   },
+   "status": "verified",
+   "detail": ""
+  },
+  {
+   "claim": "Identifying TA as the splice loss-of-function allele rests on the published literature, not on the association rows retrieved here.",
+   "source": {},
+   "status": "uncited",
+   "detail": ""
+  }
+ ]
+}

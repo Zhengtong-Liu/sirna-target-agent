@@ -1,0 +1,4 @@
+# The evidence tools, grounding check and demo need only the standard library.
+# These are for the simulation and the figures.
+numpy>=1.24
+matplotlib>=3.7

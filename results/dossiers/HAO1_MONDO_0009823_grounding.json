@@ -1,0 +1,72 @@
+{
+ "gene": "HAO1",
+ "disease_id": "MONDO_0009823",
+ "n_claims": 7,
+ "counts": {
+  "verified": 6,
+  "uncited": 1
+ },
+ "grounding_rate": 0.857,
+ "claims": [
+  {
+   "claim": "Open Targets returns no genetic evidence for HAO1 under this indication.",
+   "source": {
+    "type": "absence",
+    "id": "opentargets"
+   },
+   "status": "verified",
+   "detail": ""
+  },
+  {
+   "claim": "GWAS Catalog by gene returns no association with any oxalate or renal-stone trait; its strongest HAO1 association is body height at p~1e-31, which is irrelevant here.",
+   "source": {
+    "type": "absence",
+    "id": "gwas_catalog"
+   },
+   "status": "verified",
+   "detail": ""
+  },
+  {
+   "claim": "HAO1 shares the Reactome pathway Glyoxylate metabolism and glycine degradation with AGXT, the gene the genetics implicates.",
+   "source": {
+    "type": "pathway",
+    "id": "R-HSA-389661"
+   },
+   "status": "verified",
+   "detail": ""
+  },
+  {
+   "claim": "HAO1 interacts with AGXT at a STRING score of 0.985, ranking 8th of 60 genes in the expansion around the genetics seeds.",
+   "source": {
+    "type": "interaction",
+    "id": "AGXT"
+   },
+   "status": "verified",
+   "detail": ""
+  },
+  {
+   "claim": "HAO1 is annotated to glycolate catabolic process, consistent with acting on glyoxylate supply.",
+   "source": {
+    "type": "go",
+    "id": "GO:0046296"
+   },
+   "status": "verified",
+   "detail": ""
+  },
+  {
+   "claim": "LOEUF of 1.14 indicates loss-of-function tolerance.",
+   "source": {
+    "type": "profile",
+    "id": "lof_constraint"
+   },
+   "status": "verified",
+   "detail": ""
+  },
+  {
+   "claim": "This indication has no biomarker trait mapped in data/disease_to_flex_trait.tsv, so no FLEX comparison is defined for it. HAO1 does have FLEX results for other traits.",
+   "source": {},
+   "status": "uncited",
+   "detail": ""
+  }
+ ]
+}

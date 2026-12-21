@@ -1,0 +1,84 @@
+{
+ "gene": "HAO1",
+ "ensembl_id": "ENSG00000101323",
+ "disease_id": "MONDO_0009823",
+ "indication": "primary hyperoxaluria type 1",
+ "verdict": "deprioritise",
+ "confidence": 0.35,
+ "direction_of_effect": "Knock-down reduces glyoxylate supply upstream of the defective enzyme, so the direction is coherent on enzymology, but no human genetic evidence ties HAO1 itself to the disease.",
+ "claims": [
+  {
+   "text": "Open Targets returns no genetic evidence for HAO1 under this indication.",
+   "kind": "gap",
+   "source": {
+    "type": "absence",
+    "id": "opentargets"
+   },
+   "stated": {
+    "disease_id": "MONDO_0009823"
+   }
+  },
+  {
+   "text": "GWAS Catalog by gene returns no association with any oxalate or renal-stone trait; its strongest HAO1 association is body height at p~1e-31, which is irrelevant here.",
+   "kind": "gap",
+   "source": {
+    "type": "absence",
+    "id": "gwas_catalog"
+   },
+   "stated": {
+    "absent_keywords": [
+     "oxalate",
+     "oxaluria",
+     "nephrolith",
+     "kidney stone",
+     "renal stone"
+    ]
+   }
+  },
+  {
+   "text": "HAO1 shares the Reactome pathway Glyoxylate metabolism and glycine degradation with AGXT, the gene the genetics implicates.",
+   "kind": "pathway",
+   "source": {
+    "type": "pathway",
+    "id": "R-HSA-389661"
+   }
+  },
+  {
+   "text": "HAO1 interacts with AGXT at a STRING score of 0.985, ranking 8th of 60 genes in the expansion around the genetics seeds.",
+   "kind": "pathway",
+   "source": {
+    "type": "interaction",
+    "id": "AGXT"
+   },
+   "stated": {
+    "score": 0.985
+   }
+  },
+  {
+   "text": "HAO1 is annotated to glycolate catabolic process, consistent with acting on glyoxylate supply.",
+   "kind": "pathway",
+   "source": {
+    "type": "go",
+    "id": "GO:0046296"
+   }
+  },
+  {
+   "text": "LOEUF of 1.14 indicates loss-of-function tolerance.",
+   "kind": "liability",
+   "source": {
+    "type": "profile",
+    "id": "lof_constraint"
+   },
+   "stated": {
+    "loeuf": 1.1396000385284424
+   }
+  },
+  {
+   "text": "This indication has no biomarker trait mapped in data/disease_to_flex_trait.tsv, so no FLEX comparison is defined for it. HAO1 does have FLEX results for other traits.",
+   "kind": "gap"
+  }
+ ],
+ "open_questions": [
+  "Whether substrate-reduction targets should be scored by pathway evidence at all, since association evidence cannot reach them"
+ ]
+}
