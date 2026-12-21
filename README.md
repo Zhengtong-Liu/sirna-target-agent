@@ -36,9 +36,9 @@ indication?
   mask and N preserved), ClinVar, curated panels.
 - **B2** GWAS Catalog queried **by gene across all traits** — no disease term.
 - **B3** Ontology ladder: the same query on the term's parents and children.
-- **B4** FinnGen R12 PheWAS across ~2,500 endpoints — the only source in the
-  stack **independent of UK Biobank**, and therefore the only one that can
-  replicate rather than re-describe.
+- **B4** FinnGen R12 PheWAS across about 2,500 endpoints — the only source in
+  the stack **independent of UK Biobank**, and therefore the only one that
+  can replicate rather than re-describe.
 
 In the vocabulary of target triage: Line A is liability evidence, Line B is
 identification-and-validation evidence, and the direction check is the gate
@@ -75,7 +75,7 @@ the gene has no association of its own and only the pathway step reaches it.
 \* **A floor set by the trait matcher, not by the source.** B2 is credited only
 when the catalog trait name shares a word with the indication. HSD17B13 / MASH
 therefore scores zero on B2 even though the catalog gives *abnormality of the
-liver* at p~1e-69 and *serum ALT* at p~1e-54 — no shared token with
+liver* at p ≈ 1e-69 and *serum ALT* at p ≈ 1e-54 — no shared token with
 "metabolic dysfunction-associated steatohepatitis".
 
 That gap is the clearest argument here for a reasoning step rather than a
