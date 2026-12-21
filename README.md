@@ -81,11 +81,22 @@ scoring rule: **matching a biomarker trait to a disease endpoint is a semantic
 judgement**, it is where a keyword rule fails, and the match it proposes stays
 auditable against the cited study.
 
-| Miss type | Example | Recovered by | Evidence |
-|---|---|---|---|
-| 1 — pathway target | HAO1 / primary hyperoxaluria | pathway proximity **only** | STRING 0.985 to AGXT; GWAS Catalog's best HAO1 trait is body height |
-| 2 — term granularity | HSD17B13 / MASH | GWAS Catalog **by gene** | abnormality of the liver p~1e-69 |
-| 3 — endpoint vs biomarker | APOC3 / cardiovascular disorder (rank 902) | GWAS Catalog **by gene** | triglyceride measurement p~1e-787 |
+| # | Failure mode | Example | Evidence at the queried term | Recovered by |
+|---|---|---|---|---|
+| 1 | **Absent** — no association anywhere | HAO1 / primary hyperoxaluria | 0 rows; and none in GWAS Catalog or FinnGen either | pathway proximity **only** (STRING 0.985 to AGXT) |
+| 2 | **Sparse term** — the node is nearly empty | HSD17B13 / MASH | 0 rows; the whole term holds 4 genes | query **by gene**, or step **up** the ontology |
+| 3 | **Saturated term** — diluted, not absent | APOC3 / cardiovascular disorder | **p = 2e-29, real** — but rank 902 of 3000 | score against the **biomarker on the causal path** |
+
+2 and 3 look alike — in both the useful evidence is "somewhere else" — but
+they are opposite failures, and the diagnostic is one question: *does the gene
+have any evidence at the term at all?* HSD17B13 has none. APOC3 has a credible
+set at p = 2e-29 and is still buried, because 901 genes score higher. The
+fixes differ accordingly: stepping **up** the ontology rescues case 2 and makes
+case 3 worse, since a broader term only adds competitors.
+
+Across the benchmark the split is visible: terms carrying ≤50 genes bury the
+known target in 17 of 22 pairs, while terms carrying ≥1,000 rank it in 8 of
+10. Sparse terms are the common failure; saturation bites rarely but hard.
 
 Of the 26 pairs the baseline *does* rank, only **12 have a second independent
 line**. Half the known targets rest on one line of evidence — worth knowing

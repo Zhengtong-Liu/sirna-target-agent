@@ -31,7 +31,7 @@
 </style>
 
 <text x="30" y="32" class="title">Three ways a per-gene genetics score misses a real siRNA target</text>
-<text x="30" y="52" class="deck">In each case the evidence exists. The score asks the wrong question, so it returns nothing.</text>
+<text x="30" y="52" class="deck">The evidence exists every time. Panels 2 and 3 look alike but fail differently: <tspan font-weight="bold">zero rows</tspan> at the term, versus real evidence <tspan font-weight="bold">ranked 902nd</tspan>.</text>
 
 <!-- legend -->
 <rect x="872" y="18" width="12" height="11" rx="2" fill="#eaf1f8" stroke="#2b6cb0" stroke-width="1.3"/>
@@ -81,14 +81,14 @@
 <rect x="138" y="296" width="108" height="28" rx="4" class="bad"/>
 <text x="192" y="314" class="box" text-anchor="middle">kidney stones</text>
 
-<rect x="30" y="348" width="370" height="48" rx="5" class="good"/>
-<text x="42" y="366" class="vb">The drug blocks the step upstream of the broken one.</text>
-<text x="42" y="384" class="vt">Less glyoxylate made → less oxalate, without touching AGXT.</text>
+<rect x="30" y="348" width="370" height="48" rx="5" class="met"/>
+<text x="42" y="366" class="vb">Absent everywhere. Three sources, no signal.</text>
+<text x="42" y="384" class="vt">The drug acts one step <tspan font-weight="bold">upstream</tspan> of the gene the genetics names.</text>
 
-<text x="30" y="422" class="bodyb">HAO1 has no association with the disease, anywhere.</text>
-<text x="30" y="438" class="body">Open Targets: 0 rows. GWAS Catalog by gene: strongest trait</text>
-<text x="30" y="453" class="body">is body height. FinnGen: colon neoplasms. Three independent</text>
-<text x="30" y="468" class="body">sources, no signal.</text>
+<text x="30" y="422" class="bodyb">Failure mode: absent — not sparse, not diluted.</text>
+<text x="30" y="438" class="body">Open Targets 0 rows · GWAS Catalog by gene: body height ·</text>
+<text x="30" y="453" class="body">FinnGen: colon neoplasms. No term would have helped, and</text>
+<text x="30" y="468" class="body">no biomarker substitution either.</text>
 <text x="30" y="492" class="bodyb" fill="#1a7a4c">Only the pathway step reaches it:</text>
 <text x="30" y="507" class="body">STRING 0.985 to AGXT, shared Reactome “Glyoxylate</text>
 <text x="30" y="522" class="body">metabolism”, rank 8 of 60 in the expansion.</text>
@@ -129,13 +129,13 @@
 <path d="M657,252 L657,270" stroke="#1a7a4c" stroke-width="1.6" fill="none" marker-end="url(#agrn)"/>
 
 <rect x="440" y="348" width="370" height="48" rx="5" class="met"/>
-<text x="452" y="366" class="vb">The evidence was always there.</text>
-<text x="452" y="384" class="vt">It was filed one term away from the one the query named.</text>
+<text x="452" y="366" class="vb">Zero rows at this term. The node holds 4 genes in total.</text>
+<text x="452" y="384" class="vt">An <tspan font-weight="bold">empty</tspan> node: the gene’s liver biology is filed one term away.</text>
 
-<text x="440" y="422" class="bodyb">The term is too fine-grained to carry evidence.</text>
-<text x="440" y="438" class="body">Open Targets has 4 genes in total under the MASH term.</text>
-<text x="440" y="453" class="body">The gene’s liver biology is recorded against its parent,</text>
-<text x="440" y="468" class="body">its biomarker, and a related endpoint in another biobank.</text>
+<text x="440" y="422" class="bodyb">Failure mode: a sparse term. Nothing to rank.</text>
+<text x="440" y="438" class="body">Across the benchmark, terms with ≤50 genes bury the known</text>
+<text x="440" y="453" class="body">target in 17 of 22 pairs — this is the common failure.</text>
+<text x="440" y="468" class="body">Walking the ontology one step <tspan font-weight="bold">up</tspan> fixes it.</text>
 <text x="440" y="492" class="bodyb" fill="#1a7a4c">Fixed by querying GWAS Catalog by gene,</text>
 <text x="440" y="507" class="body">and by walking the ontology one step up.</text>
 
@@ -145,33 +145,34 @@
 <text x="877" y="95" class="ph">Endpoint vs biomarker</text>
 <text x="850" y="114" class="pcase">APOC3 · cardiovascular disorder · olezarsen, plozasiran</text>
 
-<rect x="850" y="138" width="92" height="30" rx="4" fill="#eaf1f8" stroke="#2b6cb0" stroke-width="1.3"/>
-<text x="896" y="157" class="box" text-anchor="middle" font-weight="bold">APOC3</text>
-<path d="M942,153 L1012,153" stroke="#1a7a4c" stroke-width="1.8" fill="none" marker-end="url(#agrn)"/>
-<text x="977" y="145" class="tag" fill="#1a7a4c" text-anchor="middle">p ~ 1e-787</text>
-<rect x="1012" y="138" width="116" height="30" rx="4" class="met"/>
-<text x="1070" y="157" class="box" text-anchor="middle">triglycerides</text>
-<text x="1136" y="157" class="tag" fill="#1a7a4c">rank 9</text>
-<text x="1136" y="170" class="lbl">of 45</text>
+<rect x="850" y="192" width="88" height="34" rx="4" fill="#eaf1f8" stroke="#2b6cb0" stroke-width="1.3"/>
+<text x="894" y="214" class="box" text-anchor="middle" font-weight="bold">APOC3</text>
 
-<path class="dot" d="M1070,168 L1070,250"/>
-<text x="1082" y="192" class="lbl">many intermediate steps,</text>
-<text x="1082" y="206" class="lbl">many other causes,</text>
-<text x="1082" y="220" class="lbl">decades of exposure</text>
+<path d="M938,202 L998,172" stroke="#1a7a4c" stroke-width="1.8" fill="none" marker-end="url(#agrn)"/>
+<rect x="998" y="146" width="112" height="30" rx="4" class="met"/>
+<text x="1054" y="165" class="box" text-anchor="middle">triglycerides</text>
+<text x="1118" y="160" class="tag" fill="#1a7a4c">p ~ 1e-787</text>
+<text x="1118" y="174" class="lbl">rank 9 of 45</text>
+<text x="946" y="152" class="lbl">biomarker</text>
 
-<rect x="988" y="250" width="164" height="30" rx="4" class="bad"/>
-<text x="1070" y="269" class="box" text-anchor="middle">cardiovascular disease</text>
-<text x="988" y="297" class="tag" fill="#c0392b">rank 902 of 3000 — the query asked here</text>
+<path class="ln" d="M938,218 L994,250"/>
+<rect x="994" y="236" width="158" height="30" rx="4" class="bad"/>
+<text x="1073" y="255" class="box" text-anchor="middle">cardiovascular disease</text>
+<text x="946" y="268" class="lbl">endpoint</text>
+
+<text x="994" y="288" class="tag" fill="#1a7a4c">p = 2e-29 — the association is real</text>
+<text x="994" y="304" class="tag" fill="#c0392b">rank 902 of 3000</text>
+<text x="994" y="318" class="tag" fill="#c0392b">901 genes score higher</text>
 
 <rect x="850" y="348" width="370" height="48" rx="5" class="met"/>
-<text x="862" y="366" class="vb">Same gene, same data, two very different ranks.</text>
-<text x="862" y="384" class="vt">Rank 9 for hypertriglyceridemia, rank 902 for the endpoint.</text>
+<text x="862" y="366" class="vb">Strong evidence, outranked — not missing evidence.</text>
+<text x="862" y="384" class="vt">A <tspan font-weight="bold">saturated</tspan> node: 3,000 genes compete here, 45 at the biomarker.</text>
 
-<text x="850" y="422" class="bodyb">The gene sits next to the biomarker it controls,</text>
-<text x="850" y="437" class="bodyb">far from the clinical endpoint the drug is for.</text>
-<text x="850" y="457" class="body">Scoring against the endpoint buries it under every other</text>
-<text x="850" y="472" class="body">gene that also moves cardiovascular risk.</text>
-<text x="850" y="496" class="bodyb" fill="#1a7a4c">Fixed by reading the gene’s own trait list —</text>
-<text x="850" y="511" class="body">but matching that trait to the endpoint is a judgement,</text>
-<text x="850" y="526" class="body">where a keyword rule fails and a reasoning step does not.</text>
+<text x="850" y="422" class="bodyb">Failure mode: a saturated term. Diluted, not absent.</text>
+<text x="850" y="437" class="body">The opposite of panel 2 — here there is too much evidence</text>
+<text x="850" y="452" class="body">attached to the node, from every gene that moves CVD risk.</text>
+<text x="850" y="472" class="body">Going <tspan font-weight="bold">up</tspan> the ontology makes this one worse, not better.</text>
+<text x="850" y="496" class="bodyb" fill="#1a7a4c">Fixed by scoring against the biomarker on the</text>
+<text x="850" y="511" class="bodyb" fill="#1a7a4c">causal path, not the endpoint —</text>
+<text x="850" y="526" class="body">a judgement a keyword rule cannot make.</text>
 </svg>
